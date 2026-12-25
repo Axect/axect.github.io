@@ -208,6 +208,28 @@ main[aria-role="main"] {
   margin-bottom: 0.5rem;
 }
 
+.academic-cards .card-top {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr) 4rem;
+  text-align: center;
+}
+
+.academic-cards .title {
+  grid-column: 2;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.academic-cards .year {
+  justify-self: end;
+  margin-left: 0;
+}
+
+.academic-cards .tags,
+.academic-cards .badges {
+  justify-content: center;
+}
+
 .card .title {
   font-size: 0.9375rem;
   font-weight: 500;
@@ -586,6 +608,11 @@ body.dark-theme .badge-downloads {
 
   .card-top {
     flex-direction: column;
+  }
+
+  .academic-cards .card-top {
+    display: flex;
+    align-items: center;
   }
 
   .card .year {
