@@ -6,8 +6,127 @@
         <generator>Hugo -- gohugo.io</generator>
         <language>en</language>
         <copyright>&lt;a href=&#34;https://creativecommons.org/licenses/by-nc/4.0/&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;CC BY-NC 4.0&lt;/a&gt;</copyright>
-        <lastBuildDate>Fri, 18 Nov 2022 17:49:04 +0900</lastBuildDate>
+        <lastBuildDate>Fri, 25 Dec 2026 09:00:00 +0800</lastBuildDate>
         <atom:link href="https://axect.github.io/posts/index.xml" rel="self" type="application/rss+xml" />
+        
+        <item>
+            <title>How much does AI need to remember?</title>
+            <link>https://axect.github.io/posts/neural-sampler/</link>
+            <pubDate>Fri, 25 Dec 2026 09:00:00 +0800</pubDate>
+            
+            <guid>https://axect.github.io/posts/neural-sampler/</guid>
+            <description>&lt;section id=&#34;magnet&#34; class=&#34;chapter&#34;&gt;
+  &lt;div class=&#34;story&#34;&gt;
+    &lt;div class=&#34;eyebrow&#34;&gt;01 &lt;b&gt;&lt;/b&gt; The magnet&lt;/div&gt;
+    &lt;h2 id=&#34;one-rule-for-a-whole-world&#34;&gt;One rule for a whole world&lt;/h2&gt;
+&lt;p&gt;Imagine a sheet of tiny magnets. Each points up or down. Neighbors prefer to point the same way, but heat keeps shaking things up.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Switch between cold and hot.&lt;/strong&gt; Dark tiles point up, light tiles down. Pause and flip a single tile. Which other tiles feel the change directly? On this sheet, opposite edges touch, so even a corner has four neighbors.&lt;/p&gt;
+&lt;p&gt;Physicists call this the &lt;strong&gt;Ising model&lt;/strong&gt;. They often need many snapshots of a magnet in equilibrium. Some patterns are much more likely than others. The challenge is to draw each pattern with the right probability.&lt;/p&gt;
+&lt;p&gt;For a central spin s, the four bonds contribute −J s hᵢ, where hᵢ is the sum of its neighbors. Normalize the two Boltzmann weights and draw a new value for s. Repeating this heat-bath update at randomly chosen sites at fixed temperature approaches the equilibrium distribution. Successive samples may remain correlated.&lt;/p&gt;
+&lt;p&gt;Cold favors alignment. Heat favors disorder. Near the transition, patches appear on many scales, even though each spin directly interacts only with its neighbors. The typical distance over which spins fluctuate together is called the correlation length. On an infinite sheet it diverges at the critical point. Our little sheet is finite, and it can take a long time to settle.&lt;/p&gt;
+
+  &lt;/div&gt;
+  &lt;div class=&#34;instrument&#34;&gt;&lt;div data-lab=&#34;magnet&#34;&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/section&gt;</description>
+            <content type="html"><![CDATA[<section id="magnet" class="chapter">
+  <div class="story">
+    <div class="eyebrow">01 <b></b> The magnet</div>
+    <h2 id="one-rule-for-a-whole-world">One rule for a whole world</h2>
+<p>Imagine a sheet of tiny magnets. Each points up or down. Neighbors prefer to point the same way, but heat keeps shaking things up.</p>
+<p><strong>Switch between cold and hot.</strong> Dark tiles point up, light tiles down. Pause and flip a single tile. Which other tiles feel the change directly? On this sheet, opposite edges touch, so even a corner has four neighbors.</p>
+<p>Physicists call this the <strong>Ising model</strong>. They often need many snapshots of a magnet in equilibrium. Some patterns are much more likely than others. The challenge is to draw each pattern with the right probability.</p>
+<p>For a central spin s, the four bonds contribute −J s hᵢ, where hᵢ is the sum of its neighbors. Normalize the two Boltzmann weights and draw a new value for s. Repeating this heat-bath update at randomly chosen sites at fixed temperature approaches the equilibrium distribution. Successive samples may remain correlated.</p>
+<p>Cold favors alignment. Heat favors disorder. Near the transition, patches appear on many scales, even though each spin directly interacts only with its neighbors. The typical distance over which spins fluctuate together is called the correlation length. On an infinite sheet it diverges at the critical point. Our little sheet is finite, and it can take a long time to settle.</p>
+
+  </div>
+  <div class="instrument"><div data-lab="magnet"></div></div>
+</section>
+
+<h2 id="learning-without-target-samples">Learning without target samples</h2>
+<p>Local updates revisit an existing configuration. An autoregressive sampler starts from an empty lattice and draws each spin once. A network approximates the sequential conditional probabilities. Their product defines the model distribution q.</p>
+<p>Samples from q estimate the dimensionless variational free energy L = ⟨βH + ln q⟩. Substituting the Boltzmann distribution into reverse KL gives D_KL(q ∥ p) = L + ln Z ≥ 0. At fixed temperature the offset is independent of the model, so lowering L requires neither Z nor target samples. The paper trains one network across temperatures. How much of the past must that network see?</p>
+<section id="unfold" class="chapter">
+  <div class="story">
+    <div class="eyebrow">02 <b></b> The blind spot</div>
+    <h2 id="next-door-four-steps-away">Next door, four steps away</h2>
+<p>A language model writes one token at a time. Our neural sampler chooses a direction for one magnet, or <strong>spin</strong>, at a time. It assigns probabilities to up and down, then draws one.</p>
+<p>The generation order π assigns each site x a unique turn t. Conversely, xₜ = π⁻¹(t) is the site drawn at turn t. For any order, the chain rule factors the joint probability into the product of the probabilities for each spin given its past.</p>
+<p>Consider a four-spin Ising ring with no external field and K = J/(kT). Fix spins 2 and 4. The spatial conditional obeys <strong>p(σ₃ | σ₁, σ₂, σ₄) = p(σ₃ | σ₂, σ₄)</strong>. Flipping spin 1 has no effect on spin 3.</p>
+<p>Generate the spins in order 1, 2, 3, 4 instead. At turn 3 we must sum over the two values of spin 4. The sequential conditional is <strong>p(σ₃ | σ₁, σ₂) ∝ exp(Kσ₂σ₃ + K′σ₁σ₃)</strong> with K′ = ½ ln cosh(2K). Summing over the future induces an effective coupling between non-neighbors.</p>
+<p>The numbers on this open grid are turns, not spin values. The <strong>memory window</strong> (reach, <em>r</em>) counts consecutive past turns. Start immediately before the gold tile and count backward. Don’t count the gold tile itself.</p>
+<p><strong>Find 7, then look straight up.</strong> A window of 3 covers turns 4, 5 and 6. Neighbor 3 is four steps back: 7 − 3 = 4. It just misses the window.</p>
+<p>Press <strong>Unfold</strong>. The sites move, but every link keeps its endpoints. Now increase memory from 3 to 4. What happens to the dashed red links?</p>
+<p>A broken link means that the model cannot express that direct interaction. It does not mean the two spins stop moving together. We’ll come back to this distinction.</p>
+
+  </div>
+  <div class="instrument"><div data-lab="unfold"></div></div>
+</section>
+
+<p>Cut the chain just before the current turn. Past spins bonded to the current or a future spin form the <strong>effective past</strong>. Fixing these spins screens out the rest of the past. A contiguous window must extend back to the earliest of them. On the periodic 16 × 16 lattice the effective past contains at most 32 spins in both row orders, but the required reach is 240 for raster and 32 for folded rows.</p>
+<blockquote>
+<p><strong>The longest link sets the memory requirement.</strong></p>
+<p>Count the steps between each pair of neighbors in the sequence. The largest count is the shortest window that allows an exact model.</p>
+</blockquote>
+<section id="puzzle" class="chapter">
+  <div class="story">
+    <div class="eyebrow">03 <b></b> The ordering puzzle</div>
+    <h2 id="same-magnet-different-memory">Same magnet. Different memory.</h2>
+<p>Bring back the wrapping edges. In row order, sites 1 and 13 are neighbors across the seam. Suddenly the minimum window is 12.</p>
+<p><strong>First, break the four-way tie.</strong> Swap an outlined tile with one in the middle. Can you reduce the number of longest links, then bring the longest span below 12? Switch off wrapping to see how much the seam matters.</p>
+<p>Try <strong>Folded shell</strong> with wrapping on. Start at one site and visit the rings of equally distant sites around it, folding each ring into an order that keeps neighbors close. The minimum window drops to <strong>7</strong>. Not a single physical interaction changed.</p>
+<p>On a periodic 128 × 128 grid, sampling took about 1/15 of the time and used 1/34 of the peak allocated memory with folded shell instead of rows. This benchmark used untrained single-layer models, each at its own minimum window. It measures generation cost, not training speed or accuracy.</p>
+<p>We timed training separately. One epoch fell from 40.9 to 16.1 seconds at 32 × 32 but rose slightly from 2.0 to 2.2 seconds at 8 × 8. Smaller grids need not benefit. See Fig. 9 and Appendix F.5.</p>
+<p>For a finite set of spins with finitely many states and finite energies, take the actual pair interactions of the target distribution. Let π give each site its position. The longest span is <strong>R(π) = max |π(i) − π(j)|</strong> over interacting pairs. A sampler conditioned only on the last r spins can represent the exact distribution if and only if <strong>r ≥ R(π)</strong>, when each conditional can be any probability function of that window. This does not guarantee that a particular network will learn it. Memory here counts consecutive spins, not bytes or model parameters.</p>
+<p>In the log of the sampler’s probability, every term involves just one new spin and its window. If two spins never share a term, there can be no direct interaction between them. Conversely, if every bond fits, no earlier spin outside the window touches the present or future directly. With the window fixed, contributions from the more distant past cancel when computing the next conditional. See the paper, Section II.</p>
+
+  </div>
+  <div class="instrument"><div data-lab="puzzle"></div></div>
+</section>
+
+<div id="shell" data-lab="shell"></div>
+<h2 id="what-if-we-heat-it-up">What if we heat it up?</h2>
+<p>The patches in the first experiment grow and shrink. Yet on that 16 × 16 sheet, the first and last rows are neighbors. Reading across each row puts them 15 × 16 = <strong>240 steps</strong> apart, hot or cold.</p>
+<p>For fixed bonds and a fixed order, <strong>the minimum window for exact representation stays the same at every finite positive temperature</strong>. How well a trained model approximates the distribution can still change dramatically.</p>
+<section id="xray" class="chapter">
+  <div class="story">
+    <div class="eyebrow">04 <b></b> The hidden bias</div>
+    <h2 id="when-the-average-looks-right">When the average looks right</h2>
+<p>Suppose a model reproduces the average energy. Can we trust that it learned the interactions that produced it?</p>
+<p><strong>Make a prediction, then compare the maps.</strong> The Hamiltonian is the rule that assigns energy to a pattern. We can read the rule back from the probabilities the AI learned. An extra interaction can help keep spins aligned even across a missing link.</p>
+<p>Here’s how to investigate. Hold every other spin fixed. Flip one of the pair. Does the effect on the model’s log probability depend on which way the other spin points? You can ask the model itself, without needing a collection of correct snapshots.</p>
+<p>A direct interaction outside the window vanishes by construction. The surprising part was what stayed: at each system’s primary test temperature, every target bond inside the window remained detectable in all 426 two-dimensional models. That was a result of training, not a guarantee of the architecture. A detectable interaction need not have the right strength.</p>
+<p>Normalized effective sample size (ESS) measures how evenly samples contribute after weighting. A value near 1 means the measured weights are similar, not that every bond is correct. Below the minimum window an Ising model reached 0.949. At or above it a clock model scored 0.897. For the clock models we selected the lower validation loss of two runs per seed. With first runs alone, ESS at the minimum ranged from 0.54 to 0.98. A single ESS cutoff cannot separate the groups across the three systems.</p>
+
+  </div>
+  <div class="instrument"><div data-lab="xray"></div></div>
+</section>
+
+<h2 id="how-often-was-the-error-hidden">How often was the error hidden?</h2>
+<p>Usually the deviations were larger below threshold. In 218 of 222 such models, energy was lower, the Binder cumulant higher, and long-wave fluctuations weaker. Of six models missing only one or two bonds, <strong>two</strong> had deviations in all five observables within the respective ranges of 51 models with sufficient reach on the same target.</p>
+<p>A biased sampler can still be useful. If it gives every possible pattern a positive probability, we can correct averages by reweighting its samples. The correction may need many samples if some important patterns are very rare. It fixes estimates, not the missing interactions.</p>
+<blockquote>
+<p><strong>A convincing snapshot can hide a missing law.</strong></p>
+<p>The same geometry that tells us where to look for an error also tells us how to design a better sampler.</p>
+</blockquote>
+<section id="cube" class="chapter">
+  <div class="story">
+    <div class="eyebrow">05 <b></b> Into three dimensions</div>
+    <h2 id="from-a-volume-to-a-surface">From a volume to a surface</h2>
+<p>A cube adds another direction for neighbors to drift apart in the sequence. <strong>Rotate the cube and switch orders.</strong> Find the oldest spin that still matters to a spin yet to come. Watch how far back the sampler must look to keep it.</p>
+<p>For a periodic cube with 12 spins along each edge, there are 1,728 spins. Reading through it row by row requires a window of <strong>1,584</strong>. The Karakhanyan-Riordan order needs <strong>217</strong>.</p>
+<p>As the cube grows, the first window grows like its volume. The second grows like the area of a surface. This is a result about the window, not a claim that the entire simulation takes only surface-sized work.</p>
+<p>For the 12³ Ising model with the first spin fixed, we trained two networks with a memory window of 217. Each could take temperature as an input. Both achieved normalized ESS of at least 0.9 at all 11 test temperatures. At the bulk critical point the values were 0.910 and 0.909. This experiment is distinct from the geometry calculated in the cube.</p>
+
+  </div>
+  <div class="instrument"><div data-lab="cube"></div></div>
+</section>
+
+<h2 id="did-it-capture-the-fluctuations">Did it capture the fluctuations?</h2>
+<p>Near a phase transition, small changes can have large effects. To test how those fluctuations grew with size, we compared the neural samples with a traditional simulation called the Wolff algorithm. We corrected the neural results by giving more weight to patterns the sampler produced too rarely and less to those it produced too often.</p>
+<p>The correction mattered. Without it, at size 12 the neural samples overestimated susceptibility by 1.4% to 2.1% at the five temperatures closest to criticality in the scan.</p>
+<p>How much must this sampler remember to <strong>represent the distribution exactly</strong>? Draw the interactions, choose an order, and measure the longest link. You can do that before training. How much less you can remember for a given margin of error is still an open question.</p>
+]]></content>
+        </item>
         
         <item>
             <title>📊 Piecewise Rejection Sampling</title>

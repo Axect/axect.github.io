@@ -12,9 +12,23 @@
 			<copyright>&lt;a href=&#34;https://creativecommons.org/licenses/by-nc/4.0/&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;CC BY-NC 4.0&lt;/a&gt;</copyright>
 		
 		
-			<lastBuildDate>Fri, 18 Nov 2022 17:49:04 +0900</lastBuildDate>
+			<lastBuildDate>Fri, 25 Dec 2026 09:00:00 +0800</lastBuildDate>
 		
 			<atom:link href="https://axect.github.io/tags/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Machine-Learning</title>
+				<link>https://axect.github.io/tags/machine-learning/</link>
+				<pubDate>Fri, 25 Dec 2026 09:00:00 +0800</pubDate>
+				<guid>https://axect.github.io/tags/machine-learning/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Physics</title>
+				<link>https://axect.github.io/tags/physics/</link>
+				<pubDate>Fri, 25 Dec 2026 09:00:00 +0800</pubDate>
+				<guid>https://axect.github.io/tags/physics/</guid>
+				<description></description>
+			</item>
 			<item>
 				<title>Piecewise Rejection Sampling</title>
 				<link>https://axect.github.io/tags/piecewise-rejection-sampling/</link>
@@ -34,13 +48,6 @@
 				<link>https://axect.github.io/tags/decorrelation/</link>
 				<pubDate>Sat, 29 Oct 2022 17:39:54 +0900</pubDate>
 				<guid>https://axect.github.io/tags/decorrelation/</guid>
-				<description></description>
-			</item>
-			<item>
-				<title>Machine-Learning</title>
-				<link>https://axect.github.io/tags/machine-learning/</link>
-				<pubDate>Sat, 29 Oct 2022 17:39:54 +0900</pubDate>
-				<guid>https://axect.github.io/tags/machine-learning/</guid>
 				<description></description>
 			</item>
 			<item>

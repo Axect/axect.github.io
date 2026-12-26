@@ -1,0 +1,113 @@
+/* Four-site Ising ring: spatial vs sequential conditional (ring.js). */
+.ring-lab{--ring-dep:var(--blue);--ring-path:#e9922b;display:flex;flex-direction:column;gap:4px}
+.ring-lab .ring-replay{padding:3px 8px;min-height:30px;font: .8rem var(--sans)}
+@media(prefers-reduced-motion:reduce){.ring-replay{display:none}}
+.ring-lab .ring-top{justify-content:space-between;margin:0;font-family:var(--hand);font-size:1.08rem;line-height:1.2}
+.ring-lab .ring-svg{display:block;width:100%;max-height:min(236px,36vh);margin:0 auto;overflow:visible}
+.ring-svg text{font-family:var(--hand);font-size:15px;fill:var(--ink)}
+.ring-svg .ring-mono,.ring-svg .ring-tick{font-family:var(--mono);font-size:11.5px}
+.ring-svg .ring-sub{font-size:70%}
+
+/* Bonds, indirect path, induced coupling */
+.ring-bond{stroke:var(--ink);stroke-width:2.3;stroke-linecap:round;transition:opacity .3s}
+.ring-path{fill:none;stroke:var(--ring-path);stroke-width:12;stroke-linejoin:round;stroke-linecap:round;opacity:0;transition:opacity .3s}
+.ring-arc{fill:none;stroke:var(--red);stroke-width:2;stroke-dasharray:7 5;stroke-linecap:round;opacity:0;transition:opacity .3s,stroke-width .2s}
+.ring-arclabel{text-anchor:middle;fill:var(--red)!important;paint-order:stroke;stroke:#fffefa;stroke-width:4px;font-size:15px}
+.ring-pathlabel{fill:#a9560f!important;font-size:13px!important;opacity:0}
+.ring-lab[data-step="2"] .ring-path{opacity:.4}
+.ring-lab[data-step="2"] .ring-pathlabel{opacity:1}
+.ring-lab[data-step="2"] .ring-arc{opacity:.45}
+.ring-lab[data-step="3"] .ring-arc{opacity:1}
+.ring-lab[data-step="3"] :is(.b34,.b41){opacity:.18;stroke-dasharray:2 5}
+.ring-lab[data-k0="yes"][data-step="3"] .ring-arc{opacity:.15}
+
+/* Sites, after the Fig. 1 legend: double = current, blue = conditioned on, white = given */
+.ring-disc{fill:#fffefa;stroke:var(--ink);stroke-width:2;transition:fill .25s,stroke .25s}
+.ring-inner{fill:none;stroke:none}
+.ring-halo{fill:none;stroke:var(--red);stroke-width:2.5;opacity:0}
+.ring-val{text-anchor:middle;font-family:var(--mono)!important;font-size:14.5px!important;font-weight:700}
+.ring-site.dep .ring-disc{fill:var(--ring-dep);stroke:var(--blue)}
+.ring-site.current .ring-disc{fill:var(--marker)}
+.ring-site.current .ring-inner{stroke:var(--ink);stroke-width:1.4}
+.ring-site.summed .ring-disc{stroke-dasharray:2.5 3.5}
+.ring-site.gone{opacity:.32}
+.ring-site.gone .ring-disc{stroke-dasharray:2.5 3.5}
+.ring-site.s1{cursor:pointer}
+.ring-site.s1:hover .ring-halo,.ring-site.s1:focus-visible .ring-halo{opacity:.5;stroke:var(--blue)}
+.ring-site.s1:focus{outline:none}
+.ring-lab:is([data-step="2"],[data-step="3"]) .ring-site.s1 .ring-halo{opacity:.55}
+.ring-lab[data-step="1"] .ring-site.s1 .ring-val{fill:var(--muted)}
+.ring-svg .ring-site.dep .ring-val{fill:white}
+.ring-lab[data-k0=yes] .ring-site.dep .ring-disc,.ring-lab[data-k0=yes] .ring-key.k-dep circle{fill:var(--paper)}
+.ring-lab[data-k0=yes] .ring-site.dep .ring-val{fill:var(--ink)}
+.ring-lab[data-k0=yes] :is(.ring-arc,.ring-bond){visibility:hidden}
+.ring-name{text-anchor:middle}
+.ring-role{fill:var(--muted)!important;font-size:13px}
+
+/* Side panels: one per step */
+.ring-side{display:none}
+.ring-lab:is([data-step="1"],[data-step="2"]) .ring-legend{display:inline}
+.ring-lab[data-step="1"] .ring-odds,.ring-lab[data-step="2"] .ring-sums,.ring-lab[data-step="3"] .ring-plot{display:inline}
+.ring-lab[data-step="1"] .ring-swap2,.ring-lab:not([data-step="1"]) .ring-swap{display:none}
+.ring-key text{font-size:13px}
+.ring-key circle{fill:#fffefa;stroke:var(--ink);stroke-width:1.4}
+.ring-key.k-current circle:first-child{fill:var(--marker)}
+.ring-key.k-current circle+circle{fill:none;stroke-width:1}
+.ring-key.k-dep circle{fill:var(--ring-dep);stroke:var(--blue)}
+.ring-key.k-summed circle{stroke-dasharray:2 2.5}
+.ring-card{fill:#fffcef;stroke:#d8d2b8;stroke-width:1.2}
+.ring-mini-track{fill:#e7ebeb}
+.ring-mini.m0{fill:var(--blue)}
+.ring-mini.m1{fill:var(--muted)}
+.ring-axis{fill:none;stroke:var(--ink);stroke-width:1.4}
+.ring-curve{fill:none;stroke:var(--red);stroke-width:2.4;stroke-linecap:round}
+.ring-drop{stroke:var(--red);stroke-width:1.2;stroke-dasharray:2 3}
+.ring-dot{fill:var(--red);stroke:#fffefa;stroke-width:1.5}
+.ring-axlabel{fill:var(--red)!important}
+
+/* Equations */
+.ring-eq{padding:3px 8px;background:#fffcef;border:1.4px dashed #c9c2a5;border-radius:12px 6px 10px 5px / 6px 10px 5px 12px;min-height:3.9em;display:flex;flex-direction:column;justify-content:center}
+.ring-eqline{display:flex;align-items:center;gap:6px;min-width:0}
+.ring-tag{font-family:var(--mono);font-size:.78rem;color:var(--muted)}
+
+/* Probability bars */
+.ring-bars{display:grid;gap:3px}
+.ring-head{text-align:center;font-size:.84rem;color:var(--muted);line-height:1.3}
+.ring-row{display:grid;grid-template-columns:4.7em minmax(0,1fr) 3.3em;align-items:center;gap:8px;padding:2px 7px;border-radius:7px 4px 8px 3px;opacity:.55;transition:opacity .25s,background .25s}
+.ring-row.on{opacity:1;background:#fff5be;box-shadow:inset 3px 0 var(--red);font-weight:700}
+.ring-who{font-size:.86rem;white-space:nowrap}
+.ring-track{position:relative;height:14px;border:1.4px solid var(--ink);border-radius:6px 3px 5px 4px;overflow:hidden;background:#fffefa}
+.ring-track i{display:block;height:100%;background:var(--blue);transition:width .3s ease-out}
+.ring-row:not(.on) .ring-track i{background:var(--muted)}
+.ring-track b{position:absolute;left:50%;top:0;bottom:0;border-left:1.5px dashed #fffefa;mix-blend-mode:difference}
+.ring-row output{font-family:var(--mono);font-size:.9rem;text-align:right;font-variant-numeric:tabular-nums}
+.ring-diff{text-align:center;font-size:.8rem;line-height:1.35;min-height:2.7em;text-wrap:balance;margin:0 4px}
+.ring-diff:lang(ko){word-break:keep-all}
+
+/* Controls */
+.instrument.ring-lab .controls.ring-controls{justify-content:center;gap:12px;margin:2px 0 0}
+.ring-flip{background:var(--marker);box-shadow:2px 2px var(--ink);min-width:9.5em}
+.ring-k{display:flex;align-items:center;gap:6px;font-family:var(--hand);font-size:1.05rem}
+.ring-k input{width:clamp(90px,14vw,150px);accent-color:var(--red)}
+.ring-k output{font-family:var(--mono);font-size:.88rem;min-width:2.6em}
+
+@media(prefers-reduced-motion:no-preference){
+  .ring-pulse .ring-site.s1 .ring-halo{animation:ring-pulse .5s ease-out}
+  .ring-pulse .ring-row.on{animation:ring-flash .45s ease-out}
+  @keyframes ring-pulse{from{opacity:1;stroke-width:6}}
+  @keyframes ring-flash{from{background:var(--marker)}}
+}
+
+@media(max-width:860px) and (orientation:portrait){
+  .ring-lab{gap:3px}
+  .ring-lab .ring-top{font-size:.95rem}
+  .ring-lab .ring-svg{max-height:min(196px,29vh)}
+  .ring-eq{padding:2px 6px;min-height:3.5em}
+  .ring-head{font-size:.76rem}
+  .ring-row{grid-template-columns:4.3em minmax(0,1fr) 3em;gap:6px;padding:1px 5px}
+  .ring-who,.ring-row output{font-size:.78rem}
+  .ring-diff{font-size:.74rem}
+  .instrument.ring-lab .controls.ring-controls{gap:8px}
+  .ring-flip{min-width:0}
+  .ring-k input{width:100px}
+}

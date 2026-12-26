@@ -2,8 +2,21 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>https://axect.github.io/kr/posts/neural-sampler/</loc>
+    <lastmod>2026-12-25T09:00:00+08:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://axect.github.io/posts/neural-sampler/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="ko"
+                href="https://axect.github.io/kr/posts/neural-sampler/"
+                />
+  </url><url>
     <loc>https://axect.github.io/kr/</loc>
-    <lastmod>2026-02-09T17:00:00+09:00</lastmod>
+    <lastmod>2026-12-25T09:00:00+08:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
@@ -13,6 +26,58 @@
                 rel="alternate"
                 hreflang="ko"
                 href="https://axect.github.io/kr/"
+                />
+  </url><url>
+    <loc>https://axect.github.io/kr/tags/machine-learning/</loc>
+    <lastmod>2026-12-25T09:00:00+08:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://axect.github.io/tags/machine-learning/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="ko"
+                href="https://axect.github.io/kr/tags/machine-learning/"
+                />
+  </url><url>
+    <loc>https://axect.github.io/kr/tags/physics/</loc>
+    <lastmod>2026-12-25T09:00:00+08:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://axect.github.io/tags/physics/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="ko"
+                href="https://axect.github.io/kr/tags/physics/"
+                />
+  </url><url>
+    <loc>https://axect.github.io/kr/posts/</loc>
+    <lastmod>2026-12-25T09:00:00+08:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://axect.github.io/posts/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="ko"
+                href="https://axect.github.io/kr/posts/"
+                />
+  </url><url>
+    <loc>https://axect.github.io/kr/tags/</loc>
+    <lastmod>2026-12-25T09:00:00+08:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://axect.github.io/tags/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="ko"
+                href="https://axect.github.io/kr/tags/"
                 />
   </url><url>
     <loc>https://axect.github.io/kr/research/</loc>
@@ -47,34 +112,8 @@
     <loc>https://axect.github.io/kr/tags/forward-mode/</loc>
     <lastmod>2023-12-04T15:38:04+09:00</lastmod>
   </url><url>
-    <loc>https://axect.github.io/kr/posts/</loc>
-    <lastmod>2023-12-04T15:38:04+09:00</lastmod>
-    <xhtml:link
-                rel="alternate"
-                hreflang="en"
-                href="https://axect.github.io/posts/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="ko"
-                href="https://axect.github.io/kr/posts/"
-                />
-  </url><url>
     <loc>https://axect.github.io/kr/tags/rust/</loc>
     <lastmod>2023-12-04T15:38:04+09:00</lastmod>
-  </url><url>
-    <loc>https://axect.github.io/kr/tags/</loc>
-    <lastmod>2023-12-04T15:38:04+09:00</lastmod>
-    <xhtml:link
-                rel="alternate"
-                hreflang="en"
-                href="https://axect.github.io/tags/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="ko"
-                href="https://axect.github.io/kr/tags/"
-                />
   </url><url>
     <loc>https://axect.github.io/kr/posts/007_ad_3/</loc>
     <lastmod>2023-12-04T15:38:04+09:00</lastmod>
@@ -142,19 +181,6 @@
                 rel="alternate"
                 hreflang="ko"
                 href="https://axect.github.io/kr/tags/decorrelation/"
-                />
-  </url><url>
-    <loc>https://axect.github.io/kr/tags/machine-learning/</loc>
-    <lastmod>2022-10-29T17:39:54+09:00</lastmod>
-    <xhtml:link
-                rel="alternate"
-                hreflang="en"
-                href="https://axect.github.io/tags/machine-learning/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="ko"
-                href="https://axect.github.io/kr/tags/machine-learning/"
                 />
   </url><url>
     <loc>https://axect.github.io/kr/tags/paper-review/</loc>

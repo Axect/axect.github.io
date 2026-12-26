@@ -1,0 +1,25 @@
+.lecture-tex{display:block;max-width:100%;height:auto;margin-inline:auto;object-fit:contain;transform:none}
+.lecture-equation{font-size:clamp(23px,min(2.4vw,4.35vh),39px);margin:.68em 0;grid-column:1/-1}
+.lecture-equation[data-equation=boltzmann]{font-size:clamp(34px,4vw,60px);margin:.85em 0}
+.lecture-equation[data-equation=threshold]{font-size:clamp(28px,3vw,46px)}
+.lecture-equation[data-equation=ess]{font-size:clamp(19px,1.9vw,30px)}
+.lecture-equation:is([data-equation=variational],[data-equation=reverse]){font-size:clamp(19px,1.85vw,30px);margin:.55em auto}
+.chain-fn{font-size:clamp(23px,2.4vw,34px);padding:.5em 0}
+.chain-read .lecture-tex,.proof-report .lecture-tex{font-size:clamp(20px,2vw,30px);margin:.5em auto}
+.lesson[data-view=law] .blackboard figcaption{transform:none;font-size:clamp(24px,2.55vw,42px);margin:.3em 0 .65em}
+.un-result .lecture-tex{font-size:clamp(19px,1.9vw,28px);margin:.45em auto}
+.un-result [data-formula=span]{font-size:clamp(18px,1.6vw,24px)}
+.ring-eq .lecture-tex{font-size:clamp(16px,1.55vw,23px);min-width:0;max-width:calc(100% - 2em)}
+.frontier .fr-def .lecture-tex{font-size:clamp(15px,1.25vw,20px);margin:2px auto}
+.frontier .fr-def>span{max-width:100%}
+@media(max-width:860px) and (orientation:portrait){
+ .lecture-equation{font-size:clamp(18px,5.6vw,26px);margin:.28em 0 .4em}
+ .lecture-equation[data-equation=boltzmann]{font-size:clamp(28px,8vw,40px);margin:.4em 0}
+ .lecture-equation[data-equation=threshold]{font-size:clamp(22px,6.6vw,32px)}
+ .lecture-equation[data-equation=ess]{font-size:clamp(16px,4.6vw,22px)}
+ .chain-read .lecture-tex,.proof-report .lecture-tex,.un-result .lecture-tex{font-size:1.15rem}
+ .ring-eq .lecture-tex{font-size:1rem}
+ .lecture-equation[data-equation=log]{font-size:1.05rem}
+ .lecture-equation[data-equation=odds]{font-size:1rem}
+ .lecture-equation:is([data-equation=variational],[data-equation=reverse]){font-size:clamp(15px,4.1vw,22px);margin:.2em auto}
+}

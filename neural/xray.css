@@ -1,0 +1,39 @@
+/* Scoped to the hidden-bias instrument (static/neural/xray.js). */
+.xr { --xr-faint: color-mix(in srgb, var(--ink) 9%, transparent); }
+.xr .xr-part { display: grid; gap: .55rem; }
+.xr .xr-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .6rem; font-size: .82rem; color: var(--muted); }
+.xr .xr-tag { font-family: var(--mono); font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; padding: .12rem .5rem; border-radius: 999px; border: 1px solid currentColor; }
+.xr .xr-data { color: var(--ink); background: var(--xr-faint); }
+.xr .xr-seg { display: inline-flex; flex-wrap: wrap; gap: .3rem; }
+.xr .xr-svg { display: block; width: 100%; height: auto; overflow: visible; touch-action: manipulation; }
+.xr .xr-key { display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; margin: 0; padding: 0; list-style: none; font-size: .8rem; color: var(--muted); }
+.xr .xr-key li { display: inline-flex; align-items: center; gap: .45rem; }
+.xr .xr-sw { display: inline-block; width: 24px; border-top: 2px solid var(--ink); }
+.xr .xr-sw-lost { border-top: 3px dashed var(--red); }
+.xr .xr-sw-new { border-top: 4px solid var(--blue); }
+.xr .xr-sw-anti { border-top: 3px dotted var(--blue); }
+
+.xr-svg text { font-family: var(--mono); fill: var(--ink); }
+.xr-svg .xr-mini { font-size: 10px; fill: var(--muted); }
+.xr-svg .xr-site { fill: var(--paper); stroke: var(--ink); stroke-width: 1.2; }
+.xr-svg .xr-sitel { font-size: 11px; font-weight: 600; }
+.xr-svg .xr-bond { stroke: var(--ink); stroke-width: 2; stroke-linecap: round; }
+.xr-svg .xr-bondthin { stroke-width: 1.6; opacity: .7; }
+.xr-svg .xr-seam { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 5 4; }
+.xr-svg .xr-lost { stroke: var(--red); stroke-width: 3; stroke-dasharray: 5 5; stroke-linecap: round; }
+.xr-svg .xr-lostl { font-family: var(--sans); font-size: 13px; font-weight: 700; fill: var(--red); }
+.xr-svg .xr-new { fill: none; stroke: var(--blue); stroke-linecap: round; }
+.xr-svg .xr-anti { stroke-dasharray: 2 5; }
+
+/* narrow stages draw at roughly 1:1, so raise the smallest SVG text above 10 px */
+.xr-narrow .xr-svg .xr-mini { font-size: 11.5px; }
+.xr-narrow .xr-svg .xr-sitel { font-size: 12px; }
+
+/* lesson step 5: the F–K detour around the two lost links */
+.xr-svg .xr-detour { stroke: var(--gold); stroke-width: 12; stroke-linecap: round; opacity: .5; }
+.xr-svg .xr-route { fill: none; stroke: var(--teal); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.xr-svg .xr-arrow { fill: var(--teal); }
+.xr-svg .xr-routel { font-size: 11px; fill: var(--teal); font-weight: 600; }
+.xr-svg .xr-routeg { fill: #76520d; }
+.xr-svg .xr-site-hot { stroke: var(--gold); stroke-width: 2.4; }
+.lesson[data-view=map] .xr-svg .xr-routel,.lesson[data-view=map] .xr-svg .xr-mini { font-size: 16px; }

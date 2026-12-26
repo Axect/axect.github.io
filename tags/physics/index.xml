@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Physics on Axect&#39;s Blog</title>
+		<link>https://axect.github.io/tags/physics/</link>
+		<description>Recent content in Physics on Axect&#39;s Blog</description>
+		<generator>Hugo</generator>
+		<language>en</language>
+		
+		
+		
+			<copyright>&lt;a href=&#34;https://creativecommons.org/licenses/by-nc/4.0/&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;CC BY-NC 4.0&lt;/a&gt;</copyright>
+		
+		
+			<lastBuildDate>Fri, 25 Dec 2026 09:00:00 +0800</lastBuildDate>
+		
+			<atom:link href="https://axect.github.io/tags/physics/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>How much does AI need to remember?</title>
+				<link>https://axect.github.io/posts/neural-sampler/</link>
+				<pubDate>Fri, 25 Dec 2026 09:00:00 +0800</pubDate>
+				<guid>https://axect.github.io/posts/neural-sampler/</guid>
+				<description>&lt;section id=&#34;magnet&#34; class=&#34;chapter&#34;&gt;&#xA;  &lt;div class=&#34;story&#34;&gt;&#xA;    &lt;div class=&#34;eyebrow&#34;&gt;01 &lt;b&gt;&lt;/b&gt; The magnet&lt;/div&gt;&#xA;    &lt;h2 id=&#34;one-rule-for-a-whole-world&#34;&gt;One rule for a whole world&lt;/h2&gt;&#xA;&lt;p&gt;Imagine a sheet of tiny magnets. Each points up or down. Neighbors prefer to point the same way, but heat keeps shaking things up.&lt;/p&gt;&#xA;&lt;p&gt;&lt;strong&gt;Switch between cold and hot.&lt;/strong&gt; Dark tiles point up, light tiles down. Pause and flip a single tile. Which other tiles feel the change directly? On this sheet, opposite edges touch, so even a corner has four neighbors.&lt;/p&gt;&#xA;&lt;p&gt;Physicists call this the &lt;strong&gt;Ising model&lt;/strong&gt;. They often need many snapshots of a magnet in equilibrium. Some patterns are much more likely than others. The challenge is to draw each pattern with the right probability.&lt;/p&gt;&#xA;&lt;p&gt;For a central spin s, the four bonds contribute −J s hᵢ, where hᵢ is the sum of its neighbors. Normalize the two Boltzmann weights and draw a new value for s. Repeating this heat-bath update at randomly chosen sites at fixed temperature approaches the equilibrium distribution. Successive samples may remain correlated.&lt;/p&gt;&#xA;&lt;p&gt;Cold favors alignment. Heat favors disorder. Near the transition, patches appear on many scales, even though each spin directly interacts only with its neighbors. The typical distance over which spins fluctuate together is called the correlation length. On an infinite sheet it diverges at the critical point. Our little sheet is finite, and it can take a long time to settle.&lt;/p&gt;&#xA;&#xA;  &lt;/div&gt;&#xA;  &lt;div class=&#34;instrument&#34;&gt;&lt;div data-lab=&#34;magnet&#34;&gt;&lt;/div&gt;&lt;/div&gt;&#xA;&lt;/section&gt;</description>
+			</item>
+	</channel>
+</rss>

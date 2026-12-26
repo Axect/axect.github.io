@@ -1,0 +1,25 @@
+.heat-bath{text-align:center;line-height:1.35}
+.heat-head,.heat-chances{display:flex;align-items:center;justify-content:space-between}
+.heat-head{font:1.35rem var(--hand)}
+.heat-head small{font: .84rem var(--mono)}
+.heat-model{display:flex;align-items:center;justify-content:space-evenly;gap:8px;margin:.65em 0}
+.heat-cross{display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);gap:8px;width:min(55%,29vh);aspect-ratio:1;background:linear-gradient(var(--ink),var(--ink)) center/2px 75% no-repeat,linear-gradient(var(--ink),var(--ink)) center/75% 2px no-repeat}
+.heat-cross button:nth-child(1){grid-area:1/2}
+.heat-cross button:nth-child(2){grid-area:2/3}
+.heat-cross button:nth-child(3){grid-area:3/2}
+.heat-cross button:nth-child(4){grid-area:2/1}
+.heat-cross .heat-center{grid-area:2/2;display:grid;place-items:center;background:var(--marker);border:4px double var(--ink);border-radius:50%}
+.sub-content .heat-bath .heat-cross>*{font:clamp(23px,4vh,36px)/1 var(--sans);padding:0;min-height:0;min-width:0}
+.heat-bath .heat-neighbor[aria-pressed=true]{color:white;background:var(--blue)}
+.heat-values{font:clamp(1.05rem,2.1vw,1.7rem)/1.8 var(--hand)}
+.heat-values b{color:var(--blue)}
+.heat-values .picked{background:linear-gradient(transparent 25%,var(--marker) 25% 80%,transparent 80%)}
+.heat-energy .lecture-tex{font-size:clamp(20px,1.9vw,28px)}
+.heat-delta,.heat-outcome{font:1.05rem var(--mono);margin:.65em 0 .45em}
+.heat-sampling label{display:flex;align-items:center;gap:12px;margin:6px 0}
+.heat-sampling input{flex:1;accent-color:var(--red)}
+.heat-sampling button{background:var(--marker)}
+.heat-scale{height:20px;position:relative;background:#d3dadd;border:1.5px solid var(--ink);margin:7px 0 15px;border-radius:4px}
+.heat-scale i{display:block;height:100%;background:var(--blue)}
+.heat-scale b{position:absolute;background:var(--red);width:4px;inset-block:-6px;transform:translateX(-50%);box-shadow:0 0 0 1px white}
+@media(max-width:600px){.heat-head{font-size:1.08rem}.heat-head small,.heat-outcome{font-size:.77rem}.heat-model{margin:.4em 0}.heat-cross{width:min(55%,25vh)}.heat-values{font-size:1.1rem}}

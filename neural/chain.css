@@ -1,0 +1,27 @@
+.chain-demo,.proof-demo{text-align:center;line-height:1.4}
+.chain-demo .controls,.proof-demo .controls{justify-content:center}
+.chain-demo svg{display:block;width:min(100%,65vh);margin:.5rem auto;overflow:visible}
+.chain-demo svg text{font:30px var(--sans);text-anchor:middle;fill:var(--ink)}
+.chain-eq{font:clamp(1.13rem,2.1vw,1.8rem)/1.35 'STIX Two Math','DejaVu Serif',serif;color:var(--blue);margin:.45em auto;white-space:nowrap;letter-spacing:0}
+.chain-turns{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:min(100%,65vh);margin:.55em auto}
+.chain-turns button{padding:5px}
+.bond-lengths{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:.45rem auto}
+.bond-lengths div{border-top:2px solid var(--line);font-size:clamp(.83rem,1.3vw,1.1rem);padding:.25em 0;white-space:nowrap}
+.bond-lengths .max-span{color:var(--red);background:#fff0df;border-color:currentColor}
+@media(max-width:500px){.bond-lengths{grid-template-columns:1fr 1fr}.bond-lengths div{font-size:.84rem}}
+.chain-read,.proof-report{font-size:.95rem;text-wrap:pretty}
+.proof-grid{display:grid;grid-template:repeat(4,minmax(0,1fr))/repeat(4,minmax(0,1fr));gap:5px;width:min(100%,36vh,340px);aspect-ratio:1;margin:10px auto;container-type:inline-size}
+.proof-grid span{display:grid;place-items:center;min-width:0;min-height:0;white-space:nowrap;border:1.5px solid var(--ink);border-radius:12% 9% 13% 8%;font:min(10cqw,2rem)/1 var(--hand)}
+.proof-grid .current{background:var(--marker);box-shadow:2px 2px var(--ink)}
+.proof-grid .outside{background:#ffdfd2;color:var(--red);border:2px dashed}
+.proof-grid .old{background:#edf0f1;color:var(--muted)}
+.proof-grid .future{border-style:dashed}
+.proof-grid .inside{background:#bce3d9}
+@media(max-width:860px) and (orientation:portrait){
+ .chain-eq{font-size:clamp(.89rem,4.2vw,1.4rem)}
+ .chain-read,.proof-report{font-size:.87rem}
+ .proof-grid{width:min(30vh,90%)}
+ .chain-demo svg,.chain-turns{width:min(100%,49vh)}
+ .chain-demo .controls button{font-size:.8rem}
+ .progress-stack .tracks button{min-width:0;padding:0}
+}
