@@ -2,11 +2,7 @@
 export function guide(ko) {
   const t=(en,kr)=>ko?kr:en;
   const beat=(path,action,title,copy,view,cues=[])=>({path,action,title,copy,view,cues,step:Number(path.split('/')[1])});
-  const chapter=(name,steps)=>{
-    const group={name,steps};
-    steps.forEach((s,i)=>Object.assign(s,{chapter:group,position:i+1}));
-    return group;
-  };
+  const chapter=(name,steps)=>({name,steps});
   return [
     chapter(t('Start','시작'),[
       beat('cover/1',t('Restart','처음부터'),'','','cover',['intro']),

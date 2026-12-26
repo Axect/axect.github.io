@@ -60,6 +60,7 @@
 
 
 
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -378,46 +379,52 @@
   <div class="section-title" style="margin-top: 2.5rem;">Recent Publications</div>
   <div class="card-list academic-cards">
     
-    <div class="card" onclick="this.querySelector('.card-expand').classList.toggle('open')">
-      <div class="card-top">
-        <div class="title">Geometric Memory Thresholds and Hidden Bias in Learning Equilibrium States</div>
-        <div class="year">2026</div>
-      </div>
-      <div class="journal">arXiv preprint</div>
-      <div class="authors"><strong>Tae-Geun Kim-Morgen</strong>, Lingxiao Wang, Guo-Liang Ma</div>
-      <div class="tags">
-        <span class="tag">Statistical Mechanics</span><span class="tag">Machine Learning</span><span class="tag">Neural Sampling</span>
-      </div>
-      <div class="card-expand">
-        <strong>Abstract:</strong> Autoregressive neural samplers learn equilibrium states by mapping spatial interactions onto a sequence of conditional probabilities. When each conditional depends only on the r most recently generated spins, the generation order determines whether exact representation is possible. We prove that, for finite-state systems with finite energies, an exact reach-r representation exists if and only if r ≥ R(π), where R(π) is the longest bond span in generation order π, with a direct extension to many-body interactions. For a fixed interaction graph, this geometric memory threshold is identical at every finite positive temperature, independent of the correlation length.
-        <div class="bibtex">@article{kimmorgen2026geometric,
+    <div class="card" onclick="if (event.target.closest('a')) return; this.querySelector('.card-expand').classList.toggle('open')">
+  <div class="card-top">
+    <div class="title">Geometric Memory Thresholds and Hidden Bias in Learning Equilibrium States</div>
+    <div class="year">2026</div>
+  </div>
+  <div class="journal">arXiv preprint</div>
+  <div class="authors"><strong>Tae-Geun Kim-Morgen</strong>, Lingxiao Wang, Guo-Liang Ma</div>
+  <div class="tags">
+    <span class="tag">Statistical Mechanics</span><span class="tag">Machine Learning</span><span class="tag">Neural Sampling</span>
+  </div>
+  <div class="pub-explore">
+    <a class="pub-explore-link" href="/posts/neural-sampler/" aria-label="Explore: How much does AI need to remember? (interactive article)" title="How much does AI need to remember?">
+      <span class="pub-explore-label">Explore</span><span class="pub-explore-arrow" aria-hidden="true">&rarr;</span>
+    </a>
+  </div>
+  <div class="card-expand">
+    <p><strong>Abstract:</strong> Autoregressive neural samplers learn equilibrium states by mapping spatial interactions onto a sequence of conditional probabilities. When each conditional depends only on the r most recently generated spins, the generation order determines whether exact representation is possible. We prove that, for finite-state systems with finite energies, an exact reach-r representation exists if and only if r ≥ R(π), where R(π) is the longest bond span in generation order π, with a direct extension to many-body interactions. For a fixed interaction graph, this geometric memory threshold is identical at every finite positive temperature, independent of the correlation length.</p>
+    <div class="bibtex">@article{kimmorgen2026geometric,
   title={Geometric Memory Thresholds and Hidden Bias in Learning Equilibrium States},
   author={Kim-Morgen, Tae-Geun and Wang, Lingxiao and Ma, Guo-Liang},
   journal={arXiv preprint arXiv:2612.40083},
   year={2026}
 }
 </div>
-        <div class="links">
-          
-          <a href="https://arxiv.org/abs/2612.40083" target="_blank">arXiv</a>
-          
-        </div>
-      </div>
+    <div class="links">
+      
+      <a href="https://arxiv.org/abs/2612.40083" target="_blank" rel="noopener">arXiv</a>
+      
     </div>
+  </div>
+</div>
+
     
-    <div class="card" onclick="this.querySelector('.card-expand').classList.toggle('open')">
-      <div class="card-top">
-        <div class="title">Peroxide: A Batteries-Included Numerical Computing Library for Rust</div>
-        <div class="year">2026</div>
-      </div>
-      <div class="journal">J. Open Source Softw.</div>
-      <div class="authors"><strong>Tae-Geun Kim</strong>, Giorgio Comitini, Jonas Grage, Benjamin Joens, Marc Schreiber, Soumya Sen, Russell R P Senthamarai, Johanna Sörngård</div>
-      <div class="tags">
-        <span class="tag">Scientific Computing</span><span class="tag">Rust</span><span class="tag">Open Source Software</span>
-      </div>
-      <div class="card-expand">
-        <strong>Abstract:</strong> Peroxide is a Rust numerical computing library that integrates eight domains in one crate: linear algebra, ordinary differential equation (ODE) solving, adaptive quadrature, spline interpolation with exact polynomial calculus, root-finding, forward-mode automatic differentiation (AD), statistics, and multi-format DataFrame I/O. We designed Peroxide for applied scientists, engineers, and students who need a cohesive numerical environment in Rust without assembling a multi-crate dependency graph.
-        <div class="bibtex">@article{kim2026peroxide,
+    <div class="card" onclick="if (event.target.closest('a')) return; this.querySelector('.card-expand').classList.toggle('open')">
+  <div class="card-top">
+    <div class="title">Peroxide: A Batteries-Included Numerical Computing Library for Rust</div>
+    <div class="year">2026</div>
+  </div>
+  <div class="journal">J. Open Source Softw.</div>
+  <div class="authors"><strong>Tae-Geun Kim</strong>, Giorgio Comitini, Jonas Grage, Benjamin Joens, Marc Schreiber, Soumya Sen, Russell R P Senthamarai, Johanna Sörngård</div>
+  <div class="tags">
+    <span class="tag">Scientific Computing</span><span class="tag">Rust</span><span class="tag">Open Source Software</span>
+  </div>
+  <div class="card-expand">
+    <p><strong>Abstract:</strong> Peroxide is a Rust numerical computing library that integrates eight domains in one crate: linear algebra, ordinary differential equation (ODE) solving, adaptive quadrature, spline interpolation with exact polynomial calculus, root-finding, forward-mode automatic differentiation (AD), statistics, and multi-format DataFrame I/O. We designed Peroxide for applied scientists, engineers, and students who need a cohesive numerical environment in Rust without assembling a multi-crate dependency graph.</p>
+    <div class="bibtex">@article{kim2026peroxide,
   title={Peroxide: A Batteries-Included Numerical Computing Library for Rust},
   author={Kim, Tae-Geun and Comitini, Giorgio and Grage, Jonas and Joens, Benjamin and Schreiber, Marc and Sen, Soumya and Senthamarai, Russell R P and S{\&#34;o}rng{\aa}rd, Johanna},
   journal={Journal of Open Source Software},
@@ -428,27 +435,28 @@
   doi={10.21105/joss.10366}
 }
 </div>
-        <div class="links">
-          <a href="https://doi.org/10.21105/joss.10366" target="_blank">DOI</a>
-          
-          <a href="https://github.com/Axect/Peroxide" target="_blank">Code</a>
-        </div>
-      </div>
+    <div class="links">
+      <a href="https://doi.org/10.21105/joss.10366" target="_blank" rel="noopener">DOI</a>
+      
+      <a href="https://github.com/Axect/Peroxide" target="_blank" rel="noopener">Code</a>
     </div>
+  </div>
+</div>
+
     
-    <div class="card" onclick="this.querySelector('.card-expand').classList.toggle('open')">
-      <div class="card-top">
-        <div class="title">Primordial Black Holes as a Factory of Axions: Extragalactic Photons from Axions</div>
-        <div class="year">2026</div>
-      </div>
-      <div class="journal">Prog. Theor. Exp. Phys.</div>
-      <div class="authors">Yongsoo Jho<sup>*</sup>, <strong>Tae-Geun Kim</strong><sup>*</sup>, Jong-Chul Park<sup>*</sup>, Seong Chan Park<sup>*</sup>, Yeji Park<sup>*</sup></div>
-      <div class="tags">
-        <span class="tag">Dark Matter</span><span class="tag">PBH</span><span class="tag">Axion</span>
-      </div>
-      <div class="card-expand">
-        <strong>Abstract:</strong> Primordial black holes (PBHs) are significant sources of axions and axion-like particles, provided their Hawking temperature exceeds the particles’ masses. Given the predominant decay of axions into photons, the enhanced photon spectrum they generate can be feasibly detected using sensitive detectors. This paper introduces a novel methodology that elucidates the decay process by which particles traverse and decay over cosmological timescales.
-        <div class="bibtex">@article{jho2026primordial,
+    <div class="card" onclick="if (event.target.closest('a')) return; this.querySelector('.card-expand').classList.toggle('open')">
+  <div class="card-top">
+    <div class="title">Primordial Black Holes as a Factory of Axions: Extragalactic Photons from Axions</div>
+    <div class="year">2026</div>
+  </div>
+  <div class="journal">Prog. Theor. Exp. Phys.</div>
+  <div class="authors">Yongsoo Jho<sup>*</sup>, <strong>Tae-Geun Kim</strong><sup>*</sup>, Jong-Chul Park<sup>*</sup>, Seong Chan Park<sup>*</sup>, Yeji Park<sup>*</sup></div>
+  <div class="tags">
+    <span class="tag">Dark Matter</span><span class="tag">PBH</span><span class="tag">Axion</span>
+  </div>
+  <div class="card-expand">
+    <p><strong>Abstract:</strong> Primordial black holes (PBHs) are significant sources of axions and axion-like particles, provided their Hawking temperature exceeds the particles’ masses. Given the predominant decay of axions into photons, the enhanced photon spectrum they generate can be feasibly detected using sensitive detectors. This paper introduces a novel methodology that elucidates the decay process by which particles traverse and decay over cosmological timescales.</p>
+    <div class="bibtex">@article{jho2026primordial,
   title={Primordial Black Holes as a Factory of Axions: Extragalactic Photons from Axions},
   author={Jho, Yongsoo and Kim, Tae-Geun and Park, Jong-Chul and Park, Seong Chan and Park, Yeji},
   journal={Progress of Theoretical and Experimental Physics},
@@ -459,13 +467,14 @@
   doi={10.1093/ptep/ptag011}
 }
 </div>
-        <div class="links">
-          <a href="https://doi.org/10.1093/ptep/ptag011" target="_blank">DOI</a>
-          <a href="https://arxiv.org/abs/2212.11977" target="_blank">arXiv</a>
-          
-        </div>
-      </div>
+    <div class="links">
+      <a href="https://doi.org/10.1093/ptep/ptag011" target="_blank" rel="noopener">DOI</a>
+      <a href="https://arxiv.org/abs/2212.11977" target="_blank" rel="noopener">arXiv</a>
+      
     </div>
+  </div>
+</div>
+
     
   </div>
   <div class="footnote"><sup>*</sup> Co-first authors &middot; <a href="/research/">All publications</a></div>

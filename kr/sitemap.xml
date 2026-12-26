@@ -28,6 +28,19 @@
                 href="https://axect.github.io/kr/"
                 />
   </url><url>
+    <loc>https://axect.github.io/kr/posts/</loc>
+    <lastmod>2026-12-25T09:00:00+08:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://axect.github.io/posts/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="ko"
+                href="https://axect.github.io/kr/posts/"
+                />
+  </url><url>
     <loc>https://axect.github.io/kr/tags/machine-learning/</loc>
     <lastmod>2026-12-25T09:00:00+08:00</lastmod>
     <xhtml:link
@@ -52,19 +65,6 @@
                 rel="alternate"
                 hreflang="ko"
                 href="https://axect.github.io/kr/tags/physics/"
-                />
-  </url><url>
-    <loc>https://axect.github.io/kr/posts/</loc>
-    <lastmod>2026-12-25T09:00:00+08:00</lastmod>
-    <xhtml:link
-                rel="alternate"
-                hreflang="en"
-                href="https://axect.github.io/posts/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="ko"
-                href="https://axect.github.io/kr/posts/"
                 />
   </url><url>
     <loc>https://axect.github.io/kr/tags/</loc>

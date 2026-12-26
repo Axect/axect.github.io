@@ -1,50 +1,10 @@
-/* Local OFL subsets. Separate Hangul face keeps the English page lightweight. */
-@font-face{font-family:EssayText;src:url('./fonts/type.woff2') format('woff2');font-weight:400 549;font-display:swap}
-@font-face{font-family:EssayText;src:url('./fonts/type-strong.woff2') format('woff2');font-weight:550 800;font-display:swap}
-@font-face{font-family:Lecture;src:url('./fonts/hand.woff2') format('woff2');font-display:swap}
-@font-face{font-family:LectureKR;src:url('./fonts/hand-kr.woff2') format('woff2');unicode-range:U+AC00-D7A3;font-display:swap}
-@font-face{font-family:EssayDigits;src:url('./fonts/digits.woff2') format('woff2');font-weight:400 700;font-display:swap}
-
-:root {
-  --ink:#142c39; --muted:#506775; --paper:#f9f7f0; --line:#d3dcd9;
-  --blue:#266796; --red:#bf432d; --teal:#007466; --gold:#efb94f;
-  --sans:EssayText,'Apple SD Gothic Neo','Noto Sans CJK KR',system-ui,sans-serif;
-  --mono:EssayDigits,EssayText,ui-monospace,monospace;
-  --hand:Lecture,LectureKR,var(--sans);
-  --serif:var(--hand);
-  color:var(--ink); background:var(--paper); font:18px/1.65 var(--sans);
-  scroll-padding-top:80px;
-}
-*{box-sizing:border-box}
-body,figure,h1,h2,p{margin:0}
-body:lang(ko){word-break:keep-all;overflow-wrap:anywhere;line-height:1.78;letter-spacing:-.012em}
-:lang(ko):is(.eyebrow,.hero figcaption,.caption,.readout){letter-spacing:0}
-:lang(ko):is(.caption){line-height:1.7}
-a{color:inherit;text-underline-offset:.2em}
-a:hover{color:var(--teal)}
-.instrument{min-width:0;font-size:.91rem;line-height:1.5;overflow-wrap:anywhere}
-.eyebrow,.labline{display:flex;align-items:center;gap:12px}
-h1,h2,h3{font-family:var(--hand);font-weight:400;line-height:1.12;text-wrap:balance}
 .prediction{padding-bottom:1.2em;margin-bottom:1.4em;border-bottom:1px solid var(--line)}
 .prediction p{margin-top:1em}
 .xr .controls{margin:0}
 [data-lab=magnet] canvas:first-of-type{margin-inline:auto}
-.instrument :is(canvas,svg){max-width:100%}
-.controls,.key,.labline{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.controls{margin:14px 0}
-button,select{border:1px solid #bdcac9;cursor:pointer;background:transparent;border-radius:24px;color:var(--ink);font:600 .85rem/1.35 var(--sans);min-height:41px;padding:8px 14px}
-button:hover,select:hover{border-color:var(--teal);color:var(--teal)}
-button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
-button:disabled{opacity:.55;cursor:default}
-:focus-visible{outline:3px solid #ce8223;outline-offset:3px}
-input{accent-color:var(--teal);cursor:pointer;min-width:0}
-input[type=range]{height:28px;max-width:100%}
-label{font-size:.86rem}
-.caption{color:var(--muted);font-size:.82rem;line-height:1.6}
 .readout,output,.score strong,.reach-value,.slider,.prediction button,.strip text{font-variant-numeric:tabular-nums}
 .readout,output,.score strong,.reach-value{font-family:var(--mono)}
 .strip text{font-family:var(--sans)}
-.labline{justify-content:space-between;color:var(--ink);text-transform:none;font-size:.88rem;letter-spacing:0;margin-bottom:.5rem}
 .reach-value{color:var(--teal);font-size:1.15rem}
 .key{justify-content:center;gap:16px;font-size:.78rem}
 .key span:before{content:'';display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:50%;background:var(--teal)}
@@ -84,7 +44,6 @@ output{text-align:right}
 .score{text-align:center}
 .score strong{display:block;color:var(--teal);font-size:clamp(2.6rem,6vw,5rem);line-height:1.25}
 @media(max-width:560px){
-  :root{font-size:17px}
   .arena{display:block}
   .score{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:center;margin-top:14px}
   .ties{width:100%;margin:0}

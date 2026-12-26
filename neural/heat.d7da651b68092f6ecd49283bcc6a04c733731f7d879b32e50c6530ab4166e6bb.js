@@ -1,4 +1,4 @@
-import {tex} from './math.js';
+import {tex} from '../interactive/equations.js';
 
 // J = k_B = 1, the same units as the lattice simulation.
 export const probabilityUp=(h,T)=>1/(1+Math.exp(-2*h/T));

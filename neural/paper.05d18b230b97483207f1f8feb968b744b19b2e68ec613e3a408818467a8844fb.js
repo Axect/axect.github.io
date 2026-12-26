@@ -1,6 +1,5 @@
-// Coordinates are in PDF points measured from the top left of arXiv:2612.40083v1.
-const source = 'https://arxiv.org/pdf/2612.40083v1';
-const entries = JSON.parse(document.getElementById('paper-data').textContent);
+import {evidence} from '../interactive/evidence.js';
+
 const notes={
   klbound:['For a fixed target, the best attainable reverse KL is strictly positive below threshold.','같은 목표 분포에서 범위가 부족하면 역방향 KL의 최솟값도 양수입니다.'],
   diagonal:['Fig. 13. Count free spins only, starting at 1.','그림 13. 고정한 첫 칸을 빼고 1부터 셉니다.'],
@@ -73,46 +72,8 @@ const notes={
   cost:['Untrained, single-layer models. This measures sampling, not learning.','학습 전 단일층 모델에서 표본 생성 비용을 비교했습니다.']
 };
 
-function facsimile(key,full=false) {
-  const {page,marks,region,text}=entries[key];
-  const [x,y,w,h]=full?[0,0,612,792]:region;
-  const figure=document.createElement('span');
-  figure.className='facsimile';
-  figure.style.aspectRatio=`${w}/${h}`;
-  const image=new Image();
-  image.src=`/neural/paper/${full?page:key}.webp`;
-  image.alt=`arXiv:2612.40083v1, p. ${page}: ${text}`;
-  figure.append(image);
-  marks.forEach(([a,b,c,d],i)=>{
-    const ink=document.createElement('i');
-    const top=Math.max(y,b),bottom=Math.min(y+h,d);
-    ink.style.cssText=`left:${100*(a-x)/w}%;top:${100*(top-y)/h}%;width:${100*(c-a)/w}%;height:${100*(bottom-top)/h}%;--delay:${i*110}ms`;
-    figure.append(ink);
-  });
-  return figure;
-}
-
-export function paperReader(ko) {
+export function paperReader(ko){
   const t=(en,kr)=>ko?kr:en;
-  const panel=document.createElement('aside');panel.className='paper-evidence';
-  panel.setAttribute('aria-label',t('Interactive paper excerpt','실험에 해당하는 논문 원문'));
-  panel.innerHTML=`<div class="paper-top"><span></span><button class="expand-page">${t('See full page','지면 확대')} ⤢</button></div>
-    <button class="cutout"></button><div class="annotation" aria-live="polite"></div>
-    <div class="picks"></div>`;
-  const dlg=document.createElement('dialog');dlg.className='source-dialog';
-  dlg.innerHTML=`<form method="dialog"><a target="_blank" rel="noopener"></a><button type="button" class="zoom">+ / −</button><button>${t('Close','닫기')} ×</button></form><div class="page-scroll"></div>`;
-  document.body.append(dlg);
-  dlg.setAttribute('aria-label',t('Original paper page','논문 원본 지면'));
-  dlg.querySelector('.zoom').setAttribute('aria-label',t('Toggle zoom','확대 및 축소'));
-  const scroll=dlg.querySelector('.page-scroll');
-  const bar=document.createElement('button');
-  bar.className='mobile-cite';bar.hidden=true;
-  const sheet=document.createElement('dialog');
-  sheet.className='paper-sheet';
-  sheet.innerHTML=`<form method="dialog"><strong>${t('From the paper','논문에서 보기')}</strong><button>${t('Close','닫기')} ×</button></form><div class="sheet-content"></div>`;
-  sheet.setAttribute('aria-label',t('Source and explanation','논문과 해설'));
-  document.body.append(sheet);
-  const find=s=>panel.querySelector(s);
   const labels={
     intro:t('Start','시작'),temp:t('Heat','온도'),reach:t('Definition','정의'),short:t('Too short','부족하면'),enough:t('Training','학습'),law:t('Theorem','정리'),assume:t('Assumptions','가정'),open:t('Open','열린 경계'),periodic:t('Wrap','주기 경계'),order:t('Order','순서'),fold:t('Fold','접기'),distance:t('Distance','거리'),sort:t('Sort','정렬'),right:t('Ties','같은 거리'),optimal:t('Result','결과'),bias:t('Bias','편향'),lost:'A',retained:'B',detour:t('Detour','우회로'),volume:t('Volume','부피'),area:t('Area','넓이'),numbers:'12³',train:t('Results','실험값'),end:t('Conclusion','결론'),cost:t('Cost','비용'),
     span:t('Span','순번 차이'),limit:t('Longest link','가장 긴 결합'),group:t('Group','묶기'),outward:t('Outward','바깥으로'),folding:t('Fold each shell','각 껍질 접기'),hidden:t('What failed?','무엇이 틀렸나'),accuracy:t('Open question','열린 질문'),oldest:t('Oldest spin','가장 오래된 칸'),probe:t('Test','검사'),correction:t('Weighting','보정'),exponents:t('Exponents','임계지수'),exceptions:t('Two of six','여섯 중 둘'),intervention:t('Intervention','개입 실험')
@@ -122,64 +83,6 @@ export function paperReader(ko) {
   labels.cancel=t('Cancellation','상쇄');labels.panelA='Fig. 1(a)';labels.panelB='Fig. 1(b)';labels.panelC='Fig. 1(c)';
   labels.speed=t('Speed','속도');labels.epoch=t('Training time','학습 시간');
   Object.assign(labels,{pi:t('Order','순서'),pastfuture:t('Past','과거'),spatial:t('Fix','고정'),sequential:t('Sum','합산'),induced:t('Coupling','유효 결합'),ringorder:t('Last turn','마지막 순번'),ringfold:t('Fold','접기'),effective:t('Effective past','유효 과거'),screen:t('Screening','차단'),count:t('Count','개수'),width:t('Range','범위'),longest:t('Necessity','필요성'),sufficient:t('Sufficiency','충분성')});
-  let current='',keys=[],home;
-  function select(key){
-    if(!keys.includes(key)||key===current)return;
-    current=key;
-    const entry=entries[key];
-    find('.paper-top span').textContent=`arXiv:2612.40083v1  /  p. ${entry.page}`;
-    find('.cutout').replaceChildren(facsimile(key));
-    find('.cutout').setAttribute('aria-label',`${t('Expand page','지면 확대')} ${entry.page}. ${entry.text}`);
-    find('.annotation').textContent=notes[key][+ko];
-    bar.textContent=t(`Paper p. ${entry.page} ↗`,`논문 p. ${entry.page} ↗`);
-    panel.querySelectorAll('[data-cue]').forEach(b=>b.setAttribute('aria-pressed',key===b.dataset.cue));
-  }
-  function show(options,key=options[0]){
-    keys=options;
-    const choices=find('.picks');choices.replaceChildren();
-    bar.hidden=panel.hidden=!keys.length;
-    if(!keys.length){
-      current='';
-      find('.cutout').replaceChildren();
-      find('.cutout').removeAttribute('aria-label');
-      find('.annotation').textContent=find('.paper-top span').textContent=bar.textContent='';
-      return;
-    }
-    if(keys.length>1)for(const id of keys){
-      const button=document.createElement('button');button.textContent=labels[id];button.dataset.cue=id;
-      button.onclick=()=>select(id);choices.append(button);
-    }
-    if(current===key)current='';
-    select(key);
-  }
-  function center(){
-    const marker=scroll.querySelector('i');
-    const column=entries[current].region;
-    const page=scroll.firstElementChild;
-    if(current.startsWith('panel')&&scroll.classList.contains('zoomed')){
-      // Fig. 1 starts at 55 PDF points. Fit the diagram and caption in one view.
-      const scale=Math.min(scroll.clientHeight/321,scroll.clientWidth/259);
-      page.style.width=`${612*scale}px`;
-      scroll.scrollTop=48*scale;
-    }else{
-      page.style.removeProperty('width');
-      scroll.scrollTop=marker.offsetTop-scroll.clientHeight*.35;
-    }
-    scroll.scrollLeft=(column[0]+column[2]/2)*scroll.firstElementChild.clientWidth/612-scroll.clientWidth/2;
-  }
-  function expand(){
-    const page=entries[current].page,link=dlg.querySelector('a');
-    link.href=source+'#page='+page;link.textContent=`arXiv:2612.40083v1 · p. ${page} ↗`;
-    scroll.classList.add('zoomed');scroll.replaceChildren(facsimile(current,true));
-    dlg.showModal();center();
-  }
-  bar.onclick=()=>{
-    home=panel.parentElement;
-    sheet.querySelector('.sheet-content').append(panel);
-    sheet.showModal();
-  };
-  sheet.onclose=()=>home.append(panel);
-  dlg.querySelector('.zoom').onclick=()=>{scroll.classList.toggle('zoomed');center();};
-  find('.expand-page').onclick=find('.cutout').onclick=expand;
-  return {panel,bar,show,select};
+  const figure={top:48,width:259,height:321};
+  return evidence({ko,notes,labels,focus:{panelA:figure,panelB:figure,panelC:figure}});
 }

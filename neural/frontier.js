@@ -1,5 +1,5 @@
 import {geometry, sequence} from './order.js';
-import {tex} from './math.js';
+import {tex} from '../interactive/equations.js';
 
 // Effective past P_t = past sites (π(x) < t) bonded to a current or future site (π(y) ≥ t).
 // All turns are 1-based to match the paper: π(x) ∈ {1, …, N}.

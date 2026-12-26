@@ -1,0 +1,96 @@
+.blog-index {
+  flex: 1;
+  --muted: #656970;
+  --line: #dedfdf;
+  --accent: #15635c;
+  --surface: #f7faf9;
+  --ink: #1d383d;
+  width: min(100%, 930px);
+  padding: 0 24px;
+  margin: 2rem auto 3rem;
+  text-align: left;
+  letter-spacing: normal;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.dark-theme .blog-index {
+  --muted: #b7bbc1;
+  --line: #50525b;
+  --accent: #88dbcb;
+  --surface: #292f32;
+  --ink: #e7f2f1;
+}
+.blog-head, .entry-meta, .blog-entry nav, .blog-filter { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; }
+.blog-head { justify-content: space-between; margin-bottom: 2rem; }
+.blog-head h1, .blog-year h2, .blog-entry h3 { margin: 0; display: block; }
+.blog-head h1 { font-size: 2.45rem; line-height: 1.15; }
+.blog-filter, .blog-year h2, .entry-meta, .entry-topic, .blog-entry nav, .memory-switch { font: 500 .81rem/1.45 system-ui, sans-serif; }
+.blog-filter { border: 0; min-width: 0; padding: 0; margin: 0; gap: .12rem; }
+.blog-filter input, .blog-filter legend, .memory-preview input { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+.blog-filter label, .memory-preview { cursor: pointer; }
+.blog-filter span { display: block; padding: .5rem .85rem; border-radius: 2rem; color: var(--muted); }
+.blog-filter small { font-size: .9em; margin-left: .18rem; font-variant-numeric: tabular-nums; }
+.blog-filter :checked + span { background: var(--ink); color: var(--surface); }
+.blog-filter label:hover span, .entry-details a:hover { text-decoration: underline; text-underline-offset: .25em; }
+.blog-filter :focus-visible + span, .memory-preview :focus-visible ~ .memory-switch, .blog-entry a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.blog-index:has([value=interactive]:checked) :is(.is-writing,.blog-year:not(:has(.is-interactive))),
+.blog-index:has([value=writing]:checked) :is(.is-interactive,.blog-year:not(:has(.is-writing))) { display: none; }
+@supports not selector(:has(*)) { .blog-filter { display: none; } }
+.blog-year { display: grid; grid-template-columns: 4rem minmax(0,1fr); align-items: start; gap: 1.15rem; margin-top: 1.6rem; }
+.blog-year h2 { color: var(--muted); font-size: .97rem; font-variant-numeric: tabular-nums; padding-top: 1.16rem; }
+.entry-meta, .entry-topic { color: var(--muted); }
+.entry-meta time { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.entry-details a { text-decoration: none; }
+.entry-details h3 { font-weight: 600; font-size: 1.05rem; line-height: 1.5; text-wrap: pretty; }
+.entry-details p { margin: .6rem 0 0; font-size: .92rem; line-height: 1.7; }
+.is-writing { border-top: 1px solid var(--line); }
+.is-writing .entry-details { padding: 1rem 0; display: grid; grid-template-columns: 4rem 1fr auto; align-items: baseline; gap: .25rem .75rem; }
+.is-writing .entry-details p { grid-column: 2 / -1; margin: 0; }
+.entry-topic { grid-column: 3; grid-row: 1; font-size: .74rem; }
+.is-interactive { display: flex; align-items: center; gap: 2rem; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 14px; padding: clamp(18px, 3vw, 32px); }
+.is-interactive + .blog-entry { margin-top: 1.25rem; }
+.is-interactive .entry-details { flex: 1; min-width: 0; }
+.is-interactive h3 { margin: .7rem 0; font-size: clamp(1.35rem, 2.6vw, 1.8rem); line-height: 1.38; letter-spacing: -.025em; text-wrap: balance; }
+.entry-kind { color: var(--accent); font-weight: 650; display: inline-flex; gap: .4rem; align-items: center; }
+.entry-kind:before { content: ''; width: .56em; height: .56em; border-radius: 50%; background: currentColor; }
+.blog-entry nav { margin-top: 1.25rem; gap: 1rem; color: var(--accent); }
+.blog-entry .entry-open { padding: .55rem 1rem; background: var(--ink); color: var(--surface); border-radius: 6px; }
+.entry-image,.memory-preview { width: 38%; max-width: 280px; }
+.entry-image img { border-radius: 7px; width: 100%; }
+.memory-preview { display: grid; justify-items: center; gap: .5rem; user-select: none; }
+.memory-preview svg { display: block; width: 95%; overflow: visible; }
+.memory-preview circle { fill: var(--surface); stroke: var(--ink); }
+.memory-preview text { font: 600 19px system-ui, sans-serif; fill: var(--ink); }
+.memory-preview .memory-seen circle,.memory-preview :checked + svg .memory-lost circle { fill: #13766a; stroke: #13766a; }
+.memory-preview .memory-seen text,.memory-preview :checked + svg .memory-lost text { fill: white; }
+.memory-preview .memory-lost circle { fill: #ffe8de; stroke: #ae4028; }
+.memory-preview .memory-lost text { fill: #9c381f; }
+.memory-preview .memory-bond { stroke: #c95436; stroke-dasharray: 4 7; }
+.memory-preview :checked + svg .memory-bond { stroke: #148278; stroke-dasharray: none; }
+.memory-now circle { fill: #ffe16d; stroke: #1d383d; }
+.memory-now text { fill: #1d383d; }
+.memory-switch { padding: .38rem .8rem; color: var(--accent); border: 1px solid var(--accent); border-radius: 6px; }
+.memory-preview input:checked ~ .memory-switch .when-short,.memory-preview input:not(:checked) ~ .memory-switch .when-long { display: none; }
+.memory-preview:hover .memory-switch { text-decoration: underline; }
+@media (prefers-reduced-motion:no-preference) {
+  .memory-preview circle,.memory-preview text { transition: fill .25s,stroke .25s; }
+  .memory-preview:has(:checked) .memory-bond { animation: trace-bond .45s ease-out; }
+  @keyframes trace-bond { from { stroke-dasharray: 0 80; } to { stroke-dasharray: 80 0; } }
+}
+@media (max-width:760px) {
+  .blog-index { padding: 0 18px; margin-top: 1.25rem; }
+  .blog-year { display: block; margin-top: 1.25rem; }
+  .blog-year h2 { padding: 0 0 .45rem; }
+  .blog-head { margin-bottom: 1.5rem; }
+  .blog-filter span { padding-inline: .62rem; }
+  .is-writing .entry-details { grid-template-columns: 3.2rem 1fr; }
+  .entry-topic { display: none; }
+}
+@media (max-width:540px) {
+  .is-interactive { flex-direction: column; gap: 1.2rem; align-items: stretch; }
+  .memory-preview,.entry-image { width: 100%; align-self: center; }
+  .memory-preview svg { max-width: 215px; }
+  .entry-details h3 { font-size: 1rem; }
+  .is-interactive h3 { font-size: 1.45rem; }
+  .entry-details p { font-size: .88rem; }
+}

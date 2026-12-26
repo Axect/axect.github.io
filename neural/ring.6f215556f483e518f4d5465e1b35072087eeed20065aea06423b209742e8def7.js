@@ -1,4 +1,4 @@
-import {tex} from './math.js';
+import {tex} from '../interactive/equations.js';
 
 // Four-site zero-field Ising ring, H = -K(s1 s2 + s2 s3 + s3 s4 + s4 s1).
 // Step 1: spatial conditional of s3 (s2 = s4 = +1 fixed), Eq. (3).

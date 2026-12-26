@@ -1,4 +1,4 @@
-import {tex} from './math.js';
+import {tex} from '../interactive/equations.js';
 
 // Fig. 1: a spin keeps its physical identity, even when its turn changes.
 const bonds=[[1,2],[2,3],[3,4],[4,1]];
@@ -90,7 +90,7 @@ export function unroll(t){
       const rank=scene.rank[i]+1;
       if(ranks[i].dataset.turn!==String(rank)){
         ranks[i].dataset.turn=rank;
-        ranks[i].setAttribute('href',`/neural/equations/rank-${i+1}-${rank}.svg`);
+        ranks[i].setAttribute('href',`/${document.body.dataset.experience}/equations/rank-${i+1}-${rank}.svg`);
       }
       ranks[i].setAttribute('y',scene.closed?'-53':'36');
       ranks[i].style.opacity=from===to||from.induced?1:Math.abs(1-2*u);

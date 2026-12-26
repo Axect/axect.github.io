@@ -1,0 +1,22 @@
+.instrument .score small{font-family:var(--hand);font-size:1.16rem}
+.instrument .strip text{font:inherit;font-family:var(--hand);font-size:23px}
+.instrument .scan-board{width:min(100%,58vh);margin:auto}
+.instrument .board{max-width:min(100%,44vh);margin:auto;width:100%}
+.instrument .magnet canvas:first-of-type{width:min(52vh,100%)!important;height:auto!important}
+.instrument .tiles button{border-radius:12% 8% 14% 6%;font-family:var(--hand);font-size:clamp(.83rem,calc(5.5rem / var(--L)),1.6rem)}
+.instrument .tiles button.far{border:2px solid var(--red);background:#fff0e9}
+.instrument .tiles button.chosen{background:var(--ink);color:white}
+.instrument .tiles button.current-turn{background:var(--marker);border:0;color:var(--ink)}
+#shell .shell-visual svg{max-width:min(100%,50vh)}
+#shell .shell-stats .active{border-color:var(--ink);background:#ffef95;color:var(--ink)}
+#shell .shell-sheet text{font-family:var(--hand);font-size:26px;font-weight:400}
+#shell .shell-sheet rect{stroke:var(--ink);stroke-width:1.35}
+#shell .shell-sheet .cursor rect{fill:var(--marker)}
+@media(max-height:870px) and (min-width:961px){
+  .instrument .scan-board{width:min(100%,44vh)}
+  .instrument .magnet canvas:first-of-type{width:min(43vh,100%)!important}
+  .instrument [data-lab=cube]>canvas{max-height:37vh;object-fit:contain}
+}
+@media(max-width:960px){
+  #shell,.cover-inner{width:100%}
+}

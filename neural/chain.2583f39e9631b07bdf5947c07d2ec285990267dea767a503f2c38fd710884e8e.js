@@ -1,4 +1,4 @@
-import {tex} from './math.js';
+import {tex} from '../interactive/equations.js';
 
 // Site labels stay fixed. Only the permutation from sites to turns changes.
 const orders=[[1,2,3,4],[1,4,2,3]];
@@ -27,7 +27,7 @@ export function chain(t){
     const current=order[turn-1];
     const nodes=order.map((v,i)=>{
       const seen=step!==3&&i<turn-1;
-      return `<g transform="translate(${x(i)} 125)"><circle r="31" stroke="var(--ink)" stroke-width="2" fill="${step!==3&&i===turn-1?'var(--marker)':seen?'#bce3d9':'white'}"/><text y="10">σ${'₀₁₂₃₄'[v]}</text><image x="-45" y="42" width="90" height="24" href="/neural/equations/rank-${v}-${i+1}.svg"/></g>`;
+      return `<g transform="translate(${x(i)} 125)"><circle r="31" stroke="var(--ink)" stroke-width="2" fill="${step!==3&&i===turn-1?'var(--marker)':seen?'#bce3d9':'white'}"/><text y="10">σ${'₀₁₂₃₄'[v]}</text><image x="-45" y="42" width="90" height="24" href="/${document.body.dataset.experience}/equations/rank-${v}-${i+1}.svg"/></g>`;
     }).join('');
     svg.innerHTML=arcs+nodes;
     svg.setAttribute('aria-label',`${order.map((v,i)=>`π(${v}) = ${i+1}`).join(', ')}. ${step===3?`R = ${R}`:`t = π(${current}) = ${turn}`}`);

@@ -5,31 +5,13 @@ import {budget,challenge} from './story.js';
 import {compare,snapshots} from './comparison.js';
 import {race} from './race.js';
 import {heatBath} from './heat.js';
-import {tex} from './math.js';
+import {tex} from '../interactive/equations.js';
 import {chain,witness} from './chain.js';
 import {unroll} from './unroll.js';
 import {ring} from './ring.js';
 import {frontier} from './frontier.js';
 import {coverSketch, lawSketch} from './field.js';
-
-export function element(tag,cls,text){
-  const node=document.createElement(tag);node.className=cls;
-  if(text)node.textContent=text;
-  return node;
-}
-
-// Keep intrinsic text layout stable on short screens without scaling navigation.
-export function fit(box,content){
-  const resize=()=>{
-    const w=box.clientWidth,h=box.clientHeight;
-    if(!w||!h||!content.offsetHeight)return;
-    const ratio=Math.min(1,h/content.offsetHeight,w/content.scrollWidth);
-    content.style.transform=`scale(${ratio})`;
-  };
-  const observer=new ResizeObserver(resize);
-  observer.observe(box);observer.observe(content);
-  return resize;
-}
+import {element} from '../interactive/reader.js';
 
 export function panels(ko,onAnswer){
   const t=(en,kr)=>ko?kr:en;
