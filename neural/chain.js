@@ -64,21 +64,25 @@ export function witness(t){
   const root=document.createElement('div');root.className='instrument proof-demo';
   root.innerHTML=`<div class="proof-title"></div><div class="proof-grid"></div><div class="controls"><button></button></div><div class="proof-report" aria-live="polite"></div>`;
   const q=s=>root.querySelector(s),button=q('button');
-  let necessary,flipped;
+  let step,flipped;
   function draw(){
-    const now=necessary?10:14,r=necessary?7:8;
+    const necessary=step===2;
+    const now=necessary?10:14,r=necessary||step===3&&flipped?7:8;
+    const x=step===4?7:6,y=x+8;
     q('.proof-title').innerHTML=formula(`t = ${now} &nbsp; · &nbsp; r = ${r} &nbsp; · &nbsp; R(π) = 8`);
     q('.proof-grid').innerHTML=[1,2,3,4,9,10,11,12,13,14,15,16,5,6,7,8].map(n=>{
-      const state=n===now?'current':n>now?'future':n>=now-r?'inside':necessary&&n===2?'outside':'old';
-      return `<span class="${state}">${n}${n===2&&necessary?flipped?' ↓':' ↑':''}</span>`;
+      const state=n===now?'current':n>now?'future':n>=now-r?'inside':(necessary?n===2:n===x)?'outside':'old';
+      return `<span class="${state}${!necessary&&(n===x||n===y)?' proof-pair':''}">${n}${n===2&&necessary?flipped?' ↓':' ↑':''}</span>`;
     }).join('');
-    button.parentElement.hidden=!necessary;
-    button.textContent=t('Flip spin 2','2번 스핀 뒤집기');
+    button.parentElement.hidden=step===4;
+    button.textContent=!necessary?(flipped?t('Restore slot 8','8칸으로 복원'):t('Try 7 slots','7칸으로 줄이기')):t('Flip spin 2','2번 스핀 뒤집기');
     q('.proof-report').innerHTML=necessary?
       tex(flipped?'q10-down':'q10-up')+t('The model on the left sees the same inputs. On the right, flipping spin 2 reverses the sign in the exponent of the target bond weight.','왼쪽 모델이 보는 입력은 그대로입니다. 오른쪽은 목표 분포에서 2번과 10번의 결합 가중치입니다. 2번을 뒤집으면 지수의 부호가 바뀝니다.'):
-      tex('sufficient')+t('The window covers 6 to 13. A bond from 1 to 5 into the ungenerated region would span at least 14 − 5 = 9.','청록색 범위는 6번부터 13번입니다. 1번부터 5번 중 하나가 14번 이후와 연결되면 길이가 최소 14 − 5 = 9가 됩니다.');
+      step===4?tex('sufficient')+t('Blue pair: π(x) = 7, π(y) = 15. At t = 14, we look back only 14 − 7 = 7 turns, even though the bond spans 8.','파란 쌍은 π(x) = 7, π(y) = 15입니다. 결합 길이는 8이지만 지금은 14 − 7 = 7칸만 거슬러 올라갑니다.'):
+      flipped?t('Now we see 7 through 13. The blue bond still joins 6 to 14, but spin 6 is out of sight.','이제 7번부터 13번만 보입니다. 파란 쌍은 여전히 이웃인데 14번에서 6번이 보이지 않습니다.'):
+      t('Teal: turns 6 through 13. The blue pair just fits: 14 − 6 = 8. Even the most recent gray spin, 5, is too far to be a neighbor: 14 − 5 = 9.','청록색은 6번부터 13번입니다. 파란 쌍은 14 − 6 = 8로 딱 맞습니다. 회색 중 가장 최근인 5번도 14 − 5 = 9라서 14번과 이웃일 수 없습니다.');
   }
   button.onclick=()=>{flipped=!flipped;draw();};
-  root.addEventListener('lessonstep',e=>{necessary=e.detail.step===2;flipped=false;draw();});
+  root.addEventListener('lessonstep',e=>{step=e.detail.step;flipped=false;draw();});
   return root;
 }

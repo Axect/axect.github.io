@@ -52,7 +52,7 @@ export function puzzle(root, ko) {
   const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
   const t = (en, kr) => ko ? kr : en;
   const modes = {raster:t('Rows','가로'), snake:t('Snake','뱀'), random:t('Shuffle','섞기'), custom:t('Your turn','직접 배치'), row:t('Folded rows','접힌 행'), fold:t('Folded shell','접힌 껍질')};
-  // Lesson stage: 0 = free (essay), 1–2 open/periodic raster, 3 reader's puzzle, 4 folded shell, 5 folded rows.
+  // Lesson stage: 0 = free (essay), 1–2 open/periodic raster, 3 reader's puzzle, 4 folded shell, 5 folded rows, 6 compare, 7 challenge, 8 reveal.
   let L = 4, periodic = true, mode = 'raster', selected = null, order = sequence(L,mode), stage = 0;
   root.innerHTML = `<div class="controls presets">${Object.entries(modes).map(([m,label]) => `<button data-mode="${m}">${label}</button>`).join('')}</div>
     <div class="arena"><div class="board"><div class="tiles"></div>
@@ -72,13 +72,14 @@ export function puzzle(root, ko) {
   const undo=document.createElement('button');
   undo.textContent=t('Undo','되돌리기');
   root.querySelector('[data-reset]').before(undo);
-  const ties=document.createElement('div');
+  const ties=document.createElement('button');
   ties.className='ties';
   ties.setAttribute('aria-live','polite');
   root.querySelector('.score').append(ties);
   const grid = root.querySelector('.tiles'), status = root.querySelector('p');
   const presets=root.querySelector('.presets'), resetButton=root.querySelector('[data-reset]');
-  const locked=()=>stage===2||stage===5;
+  const locked=()=>stage===2||stage===5||stage===6||stage===8;
+  let example='row';
   const play=root.querySelector('[data-tour]'), progress=root.querySelector('.tour output');
   const marker=root.querySelector('.turn-marker'), paths=root.querySelectorAll('.route path');
   let turn=-1, timer=null;
@@ -87,6 +88,7 @@ export function puzzle(root, ko) {
     play.textContent=timer?t('Pause','일시정지'):end?t('Replay','다시 재생'):all?t('Play order','순서 재생'):t('Resume','이어서 재생');
     progress.value=all?'':`${fmt(turn+1)} / ${order.length}`;
     marker.hidden=all;
+    ties.hidden=!all;
     paths.forEach(p=>p.removeAttribute('d'));
     order.forEach((v,i)=>{
       const cell=grid.children[v];
@@ -134,8 +136,7 @@ export function puzzle(root, ko) {
     marker.parentElement.style.setProperty('--L',L);
     const {R, rank, edges} = geometry(L, periodic, order);
     const longest = edges.filter(e=>e.span===R);
-    const worst = longest[0];
-    const ends = new Set(longest.flatMap(e=>[e.v,e.w]));
+
     undo.disabled=selected===null && history.length===0;
     for (const b of root.querySelectorAll('[data-mode]')) b.setAttribute('aria-pressed', b.dataset.mode===mode);
     if(grid.children.length !== order.length) grid.innerHTML = order.map(()=>'<button></button>').join('');
@@ -144,21 +145,26 @@ export function puzzle(root, ko) {
     rank.forEach((r, v) => {
       const cell = grid.children[v];
       cell.textContent = r + 1;
-      cell.className = v === selected ? 'chosen' : ends.has(v) ? 'far' : '';
+      cell.className = v === selected ? 'chosen' : '';
       cell.style.setProperty('--heat', (r / order.length * 38 + 4) + '%');
       cell.setAttribute('aria-label', t(`Row ${Math.floor(v/L)+1}, column ${v%L+1}, step ${r+1}`,`${Math.floor(v/L)+1}행 ${v%L+1}열, ${r+1}번째`));
     });
     root.querySelector('.score strong').textContent = R;
-    const a = Math.min(rank[worst.v],rank[worst.w]) + 1;
-    root.querySelector('.score .caption').textContent = `${a+R} − ${a} = ${R}` + (worst.wrap ? t(' · across seam',' · 경계 너머') : '');
+    function highlight(i){
+      const {v,w,wrap}=longest[i];
+      for(const cell of grid.children)cell.classList.remove('far');
+      for(const site of [v,w])grid.children[site].classList.add('far');
+      const a=Math.min(rank[v],rank[w])+1;
+      root.querySelector('.score .caption').textContent=`${a+R} − ${a} = ${R}`+(wrap?t(' · seam',' · 경계 너머'):'');
+      ties.disabled=longest.length===1;
+      ties.textContent=t(`Bond ${i+1}/${longest.length}`,`최장 결합 ${i+1}/${longest.length}`)+(ties.disabled?'':' ↻');
+      ties.onclick=()=>highlight((i+1)%longest.length);
+    }
+    highlight(0);
     const best = periodic ? 2*L-1 : L;
     const hint = selected !== null ? t('Choose a second tile to swap.', '바꿀 칸을 하나 더 고르세요.') : t('Tap any two tiles to swap their turns.', '두 칸을 누르면 순서가 바뀝니다.');
-    ties.textContent=t(`Bonds of length ${R}: ${longest.length}`,`길이 ${R}인 결합: ${longest.length}개`);
-    if(locked()) status.textContent = stage===5
-      ? t('Rows 1, 4, 2, 3: each row is still read left to right. Press Play to follow the turns.', '1, 4, 2, 3번째 행 순서로 읽고, 각 행 안에서는 왼쪽부터 읽습니다. 재생을 눌러 순서를 따라가 보세요.')
-      : t('Press Play to follow the turns one by one.', '재생을 눌러 순서를 한 칸씩 따라가 보세요.');
-    // Stage 3 never names the minimum before the reader reaches it.
-    else if(stage===3) status.textContent = R===best
+    if(locked()) status.textContent=longest.length===1?t('Red marks the longest bond.', '빨간 테두리가 가장 긴 결합입니다.'):t('Red marks one longest bond. ↻ shows the next tie.', '빨간 테두리는 최장 결합 한 쌍입니다. ↻로 다른 쌍을 보세요.');
+    else if(stage===3||stage===7) status.textContent = R===best
       ? t(`You reached ${R}. No order can do better on this wrapped square. ${hint}`, `${R}칸에 도달했습니다. 양 끝을 이은 이 격자에서는 어떤 순서도 이보다 짧을 수 없습니다. ${hint}`)
       : t(`Can you shorten the longest bond? ${hint}`, `가장 긴 결합을 더 줄일 수 있을까요? ${hint}`);
     else {
@@ -170,16 +176,16 @@ export function puzzle(root, ko) {
     root.dispatchEvent(new Event('puzzlechange',{bubbles:true}));
   }
   // The manual layout survives Back/Next and a reload within this essay only.
-  const storeKey=`neural-essay:${location.pathname}:puzzle`;
-  // Only the reader's own puzzle (stage 3) is stored, so later stages cannot overwrite it.
+  const storeKey=()=>`neural-essay:${location.pathname}:puzzle${stage===7?":challenge":""}`;
+  // Keep the two challenges independent.
   function save() {
-    if(stage!==3) return;
-    try { sessionStorage.setItem(storeKey,JSON.stringify({L,periodic,mode,order,history})); } catch {}
+    if(stage!==3 && stage!==7) return;
+    try { sessionStorage.setItem(storeKey(),JSON.stringify({L,periodic,mode,order,history})); } catch {}
   }
   function load() {
     let saved;
-    try { saved=JSON.parse(sessionStorage.getItem(storeKey)); } catch { return false; }
-    if(!saved || saved.L!==4 || !saved.periodic || !modes[saved.mode] || saved.mode==='fold' || saved.mode==='row' || !Array.isArray(saved.order)) return false;
+    try { saved=JSON.parse(sessionStorage.getItem(storeKey())); } catch { return false; }
+    if(!saved || saved.L!==4 || !saved.periodic || !modes[saved.mode] || saved.mode==='fold' || (stage===3 && saved.mode==='row') || !Array.isArray(saved.order)) return false;
     const n=saved.L*saved.L;
     if(saved.order.length!==n || new Set(saved.order).size!==n || saved.order.some(v=>!Number.isInteger(v) || v<0 || v>=n)) return false;
     L=saved.L; periodic=!!saved.periodic; mode=saved.mode; order=saved.order.slice();
@@ -194,8 +200,11 @@ export function puzzle(root, ko) {
   // Hidden controls stay in the DOM: the deck reads the select, checkbox and pressed mode.
   function showControls() {
     const free=stage===0||stage===4;
-    presets.hidden=locked();
-    for (const b of presets.children) b.hidden=stage===3 && (b.dataset.mode==='fold' || b.dataset.mode==='row');
+    presets.hidden=locked() && stage!==6;
+    for(const b of presets.children){
+      const m=b.dataset.mode;
+      b.hidden=stage===6?!['raster','snake','row'].includes(m):stage===7||(stage===3&&(m==='fold'||m==='row'));
+    }
     side.closest('label').hidden=box.closest('label').hidden=!free;
     undo.hidden=resetButton.hidden=locked();
     resetButton.parentElement.hidden=locked();
@@ -205,19 +214,21 @@ export function puzzle(root, ko) {
     stage=n;
     if(n===2) {
       setLayout(4,true,'raster');
-    } else if(n===3) {
-      if(!load()) setLayout(4,true,'raster');
+    } else if(n===6){
+      setLayout(4,true,example);
+    } else if(n===3||n===7) {
+      if(!load() || (n===7 && !history.length && mode!=='custom')) setLayout(4,true,n===7?example:'raster');
       selected=null;
     } else setLayout(4,true,n===5?'row':'fold');
     sync();
     showControls();
     render();
-    if(n>=4 && !reducedMotion.matches) start();
+
   }
   function sync(){box.checked=periodic; side.value=L;}
   root.addEventListener('lessonstep',e=>{
     const n=e.detail?.step;
-    if(n>=2 && n<=5) lessonStep(n);
+    if(n>=2 && n<=8) lessonStep(n);
   });
   root.addEventListener('lessonleave',pauseTour);
   function reset(m) {
@@ -235,13 +246,14 @@ export function puzzle(root, ko) {
   };
   root.querySelector('.presets').onclick = e => {
     if(!e.target.dataset.mode) return;
+    if(stage===6) example=e.target.dataset.mode;
     reset(e.target.dataset.mode);
     save();
-    if(mode!=='custom' && !reducedMotion.matches) start();
+    if(stage!==6 && mode!=='custom' && !reducedMotion.matches) start();
   };
   side.onchange = e => { L=+e.target.value; reset(mode==='custom'?'raster':mode); save(); };
   box.onchange = e => { periodic=e.target.checked; selected=null; render(); save(); };
-  root.querySelector('[data-reset]').onclick = () => { L=4; periodic=true; sync(); reset('raster'); save(); };
+  root.querySelector('[data-reset]').onclick = () => { L=4; periodic=true; sync(); reset(stage===7?example:'raster'); save(); };
   grid.onclick = e => {
     if(e.target.tagName !== 'BUTTON' || locked()) return;
     mode='custom';

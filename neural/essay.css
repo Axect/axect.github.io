@@ -32,14 +32,14 @@
   .sequence b{transition:left .26s,width .26s}
   .board .tiles button{transition:background-color .22s}
 }
-.ties{color:var(--red);font-weight:650;margin-top:.5em}
+.score .ties{padding:.25em .4em;line-height:1.15;color:var(--red);font-weight:650;margin-top:.5em}
 .slider{display:grid;grid-template-columns:6em 1fr 2em;align-items:center;gap:10px}
 output{text-align:right}
 .result{margin-top:1rem;padding:1em;background:#ecf4ef;border-left:3px solid var(--teal);font-size:.88rem}
 .arena{display:grid;grid-template-columns:2fr 1fr;align-items:center;gap:1em;margin-block:1.5rem}
 .tiles{display:grid;grid-template-columns:repeat(var(--L),1fr);gap:3px}
 .tiles button{aspect-ratio:1;border:2px solid transparent;min-height:0;border-radius:12%;padding:0;background:color-mix(in srgb,var(--teal) var(--heat),white);font:500 clamp(.74rem,1.4vw,1rem) var(--mono)}
-.tiles .far{border-color:var(--red);color:var(--red);background:#fff2eb}
+.tiles .far:not(.chosen){border-color:var(--red);color:var(--red);background:#fff2eb}
 .tiles .chosen{background:var(--ink);color:white}
 .score{text-align:center}
 .score strong{display:block;color:var(--teal);font-size:clamp(2.6rem,6vw,5rem);line-height:1.25}

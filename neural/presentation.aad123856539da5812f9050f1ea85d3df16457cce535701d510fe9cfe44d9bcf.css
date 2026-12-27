@@ -4,7 +4,7 @@
 .instrument .board{max-width:min(100%,44vh);margin:auto;width:100%}
 .instrument .magnet canvas:first-of-type{width:min(52vh,100%)!important;height:auto!important}
 .instrument .tiles button{border-radius:12% 8% 14% 6%;font-family:var(--hand);font-size:clamp(.83rem,calc(5.5rem / var(--L)),1.6rem)}
-.instrument .tiles button.far{border:2px solid var(--red);background:#fff0e9}
+.instrument .tiles button.far:not(.chosen):not(.pending-turn):not(.current-turn){border:2px solid var(--red);background:#fff0e9}
 .instrument .tiles button.chosen{background:var(--ink);color:white}
 .instrument .tiles button.current-turn{background:var(--marker);border:0;color:var(--ink)}
 #shell .shell-visual svg{max-width:min(100%,50vh)}

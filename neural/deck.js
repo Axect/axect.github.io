@@ -85,8 +85,17 @@ export function present(ko){
     const R=activeRoot.querySelector('.score strong').textContent;
     const key=mode==='raster'?(periodic?'periodic':'open'):mode==='fold'&&periodic?'fold':'order';
     const step=current().step;
-    if(step===5)return;
-    if(step===3){
+    if(step===5||step===8)return;
+    if(step===6){
+      source.show([mode==='row'?'row':key]);
+      const explanation={
+        raster:t('The top and bottom rows meet across the seam. Turns 1 and 13 are neighbors, twelve turns apart. What if we reverse every other row?', '첫 행과 마지막 행은 경계에서 만납니다. 이웃인 1번과 13번은 12칸 차이입니다. 한 줄씩 방향을 바꾸면 어떨까요?'),
+        snake:t('The snake avoids jumping between rows. But it ends directly across the seam from its start. Turns 1 and 16 are neighbors, so the gap grows to 15. Try folding the rows.', '뱀 순서는 다음 줄로 자연스럽게 이어집니다. 하지만 출발점과 도착점이 경계 너머에서 만납니다. 1번과 16번이 이웃이라 오히려 15칸이 필요합니다. 행을 접으면 어떨까요?')
+      };
+      tell(current().title,explanation[mode]||current().copy);
+      return;
+    }
+    if(step===3||step===7){
       source.show(['order']);
       if(+R===7){
         solved=true;
