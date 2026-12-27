@@ -29,7 +29,7 @@ function analyse(L,key){
     if(first<t-1){oldest[t]=order[first];width[t]=t-first-1;}
   }
   const maxCount=Math.max(...count),maxWidth=Math.max(...width);
-  const out={L,N,key,order,pi,partner,count,oldest,width,maxCount,R,
+  const out={L,N,key,order,pi,near,partner,count,oldest,width,maxCount,R,
     reachAt:width.indexOf(maxWidth),countAt:count.indexOf(maxCount)};
   if(maxWidth!==R)console.warn('frontier: max window differs from R',key,maxWidth,R);
   cache.set(id,out);
@@ -54,6 +54,10 @@ export function frontier(t){
     <div class="fr-main">
       <svg class="fr-grid" role="img"></svg>
       <div class="fr-side">
+        <div class="fr-probe">
+          <div class="controls">${[1,2,5].map(n=>`<button data-probe="${n}">${n}${t("","번")}</button>`).join('')}</div>
+          <p aria-live="polite"></p>
+        </div>
         <div class="fr-read">
           <div class="fr-count"><small>${t('Effective past','유효 과거')}</small><b>|${Pt}| = <span></span></b></div>
           <div class="fr-width"><small>${t('Window back to its oldest site','가장 오래된 칸까지의 창')}</small><b><span></span></b></div>
@@ -81,7 +85,7 @@ export function frontier(t){
   const $=s=>root.querySelector(s);
   const grid=$('.fr-grid'),cells=$('.fr-cells'),slider=$('.fr-time input');
   const lines=[...root.querySelectorAll('.fr-line')];
-  const state={step:1,L:4,key:'raster',keys:['raster'],t:11};
+  const state={step:1,L:4,key:'raster',keys:['raster'],t:13};
   let built=0,gridCells=[],chainCells=[],rings=null;
 
   function build(L){
@@ -119,6 +123,25 @@ export function frontier(t){
     return p===t?'current':p>t?'future':d.pi[d.partner[x]]>=t?'active':'screened';
   };
 
+  function inspect(d){
+    const n=state.probe,site=d.order[n-1];
+    const neighbors=d.near(site).map(v=>d.pi[v]).sort((a,b)=>a-b);
+    for(const b of root.querySelectorAll('[data-probe]'))b.setAttribute('aria-pressed',+b.dataset.probe===n);
+    gridCells[site].g.classList.add('probe');
+    for(const i of neighbors)gridCells[d.order[i-1]].g.classList.add('neighbor');
+    const next=neighbors.find(i=>i>=state.t);
+    const note=next===undefined?t('All four are in the past. This spin is outside the effective past.', '모두 이미 뽑은 칸입니다. 유효 과거에 속하지 않습니다.'):
+      next===state.t?t('13 is the current spin. Its neighbor 1 belongs to the effective past.', '현재 뽑을 13번과 이웃하므로 1번은 유효 과거입니다.'):
+      t('14 is still in the future. Spin 2 counts even though it is not a neighbor of 13.', '14번은 아직 미래입니다. 2번은 13번의 이웃이 아니어도 유효 과거에 속합니다.');
+    $('.fr-probe p').textContent=t('Neighbors of '+n+': ',n+'번의 이웃: ')+neighbors.join(', ')+'. '+note;
+    grid.setAttribute('aria-label',$('.fr-probe p').textContent);
+  }
+  $('.fr-probe').addEventListener('click',e=>{
+    if(!e.target.dataset.probe)return;
+    state.probe=+e.target.dataset.probe;
+    draw();
+  });
+
   function draw(){
     const {L,key,keys}=state;
     if(built!==L)build(L);
@@ -133,6 +156,7 @@ export function frontier(t){
       if(gridCells[v].label)gridCells[v].label.textContent=d.pi[v];
       chainCells[d.pi[v]-1].setAttribute('class',k);
     }
+    if(state.step===4){inspect(d);return;}
     const place=(ring,v)=>{
       ring.style.display=v<0?'none':'';
       if(v>=0){ring.setAttribute('x',v%L);ring.setAttribute('y',Math.floor(v/L));}
@@ -195,8 +219,9 @@ export function frontier(t){
 
   // Step presets: the only place the scene is reset.
   const presets={
-    1:()=>({L:4,key:'row',keys:['row'],t:11}),
-    2:()=>({L:4,key:'raster',keys:['raster','row'],t:13}),
+    4:()=>({L:4,key:'raster',keys:['raster'],t:13,probe:1}),
+    1:()=>({L:4,key:'raster',keys:['raster'],t:13}),
+    2:()=>({L:4,key:'raster',keys:['raster'],t:13}),
     3:()=>({L:16,key:'raster',keys:KEYS,t:analyse(16,'raster').reachAt})
   };
   root.addEventListener('lessonstep',({detail})=>{
@@ -210,7 +235,7 @@ export function frontier(t){
   slider.addEventListener('input',()=>{state.t=+slider.value;draw();});
   grid.addEventListener('click',e=>{
     const g=e.target.closest('[data-site]');
-    if(!g)return;
+    if(!g||state.step===4)return;
     state.t=analyse(state.L,state.key).pi[+g.dataset.site];
     draw();
   });

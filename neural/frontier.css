@@ -27,7 +27,7 @@
 .frontier .fr-def{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 22px;font-size:.92rem;text-align:center;border-bottom:1px dashed var(--line);padding-bottom:4px;margin-bottom:8px}
 .frontier .fr-def i,.frontier .fr-read i,.frontier .fr-table i,.frontier .fr-plot i,.frontier .fr-time i,.frontier .fr-key i{font-family:Georgia,'Times New Roman',serif}
 .frontier sub{font-size:.7em;line-height:0}
-.frontier[data-step="1"] .fr-rdef,.frontier[data-step="1"] .fr-table,.frontier[data-step="1"] .fr-plot,.frontier[data-step="1"] [data-jump]{display:none}
+.frontier[data-step="1"] .fr-rdef,.frontier:not([data-step="3"]) .fr-table,.frontier[data-step="1"] .fr-plot,.frontier[data-step="1"] [data-jump]{display:none}
 .frontier .fr-read{display:grid;gap:5px}
 .frontier .fr-read>div{display:grid;border-left:3px solid var(--fr-active);padding-left:8px}
 .frontier .fr-read .fr-width{border-color:var(--red)}
@@ -107,3 +107,12 @@
  .frontier .fr-chain text{font-size:17px}
  .frontier .fr-brace-label{font-size:17px}
 }
+
+.frontier:not([data-step="4"]) .fr-probe,
+.frontier[data-step="4"] :is(.fr-read,.fr-time,.fr-chain,.fr-def,.fr-plot,.fr-ring,.k-oldest){display:none}
+.frontier[data-step="4"] .fr-grid [data-site]{cursor:default}
+.frontier .fr-grid .probe rect{stroke:var(--red);stroke-width:.12}
+.frontier .fr-grid .neighbor rect{stroke:var(--ink);stroke-width:.065;stroke-dasharray:.13 .07}
+.fr-probe .controls{gap:4px;margin:0}
+.fr-probe button{min-width:34px;padding:4px 6px}
+.fr-probe p{margin:.65em 0 0;line-height:1.45}

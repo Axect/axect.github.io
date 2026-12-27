@@ -11,7 +11,7 @@ const folded=sequence(L,'fold');
 const rows=geometry(L,true,raster), shells=geometry(L,true,grouped), fold=geometry(L,true,folded);
 const longest=g=>g.edges.find(e=>e.span===g.R);
 const difference=(g,{v,w})=>`${Math.max(g.rank[v],g.rank[w])+1} − ${Math.min(g.rank[v],g.rank[w])+1} = ${Math.abs(g.rank[v]-g.rank[w])}`;
-const second=folded.filter(v=>distance(v)===2);
+const shellsByDistance=Array.from({length:distance(folded.at(-1))+1},(_,d)=>folded.filter(v=>distance(v)===d));
 
 export default function mount(root,ko) {
   const t=(en,kr)=>ko?kr:en;
@@ -25,14 +25,14 @@ export default function mount(root,ko) {
       <g clip-path="url(#shell-crop)"><g class="shell-sheet"></g></g>
       <g class="fold-guide" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round">
         <path d="M120 2V24 M120 56V104 M120 136V184 M120 216V264 M120 296V318" stroke-dasharray="3 6" opacity=".52"/>
-        <g class="swing"><path d="M200 225 Q120 260 40 225 M52 222 L40 225 L47 236"/></g>
-        <g class="swing"><path d="M200 65 Q120 100 40 65 M52 62 L40 65 L47 76"/></g>
+        <g class="swing"><path d="M200 21 Q120 45 40 21 M52 18 L40 21 L47 32"/></g>
       </g>
     </svg>
     <div class="shell-math"></div>
     <div class="shell-stats" aria-label="${t('Minimum window','최소 기억 범위')}">${names.map((label,i)=>`<div>${label}<b>R = ${[rows,shells,fold][i].R}</b></div>`).join('')}</div>
-    <div class="controls"><button data-run></button></div></div>`;
+    <div class="controls"><button data-prev-turn hidden></button><button data-run></button><button data-next-turn hidden></button></div></div>`;
   const $=s=>root.querySelector(s), sheet=$('.shell-sheet'), run=$('[data-run]');
+  const prev=$('[data-prev-turn]'), next=$('[data-next-turn]'), arrow=$('.swing');
   const cells=[];
   // Extra copies enter on the opposite edge during a one-cell torus translation.
   for(let y=-1;y<L;y++) for(let x=-1;x<L;x++) {
@@ -45,16 +45,19 @@ export default function mount(root,ko) {
   }
   let scene=0, frame=0, timer=null, lesson=0, emitted=-1;
   const stop=()=>{clearTimeout(timer); timer=null;};
-  const lastFrame=i=>i===2?4:i===4?second.length-1:0;
+  const lastFrame=i=>i===2?shellsByDistance.length-1:i===4?folded.length-1:0;
   function draw(animate=false) {
     const g=scene<2?rows:scene===3?shells:fold;
     const pair=scene<=1?longest(rows):scene===6?longest(fold):longest(shells);
     const centered=scene!==0 && scene!==6;
     sheet.style.transition=animate && !reduced.matches?'transform .9s ease-in-out':'none';
     sheet.style.transform=centered?'translate(80px,80px)':'translate(0,0)';
-    const d=scene===2?frame:2;
+    const current=folded[frame];
+    const d=scene===2?frame:distance(current);
     $('.fold-guide').style.display=scene===4?'':'none';
-    root.querySelectorAll('.swing').forEach((arrow,i)=>arrow.classList.toggle('show',scene===4 && frame>=[2,5][i]));
+    const across=scene===4 && frame>0 && distance(folded[frame-1])===d && row(folded[frame-1])===row(current);
+    arrow.classList.toggle('show',across);
+    if(across)arrow.setAttribute('transform','translate(0 '+(120+80*row(current))+')');
     for(const {v,g:cell,label} of cells) {
       let state='';
       let number=g.rank[v]+1;
@@ -63,9 +66,9 @@ export default function mount(root,ko) {
         state=dist===frame?'active':dist<frame?'past':'waiting';
         number=dist>frame?'':dist;
       } else if(scene===4){
-        const k=second.indexOf(v);
-        state=k===frame?'cursor':k>=0 && k<frame?'active':distance(v)<2?'past':'waiting';
-        if(distance(v)>2 || k>frame) number='';
+        const k=fold.rank[v];
+        state=k===frame?'cursor':distance(v)<d?'past':k<frame?'active':'waiting';
+        if(k>frame)number='';
       } else if(v===pair.v || v===pair.w) state='focus';
       else if(scene===1 && distance(v)===1) state='active';
       else if(scene===3 || scene===5) state=distance(v)===2?'past':'';
@@ -76,9 +79,13 @@ export default function mount(root,ko) {
     $('.labline span').textContent=scene===2 || scene===4?t(`Shell ${d}`,`거리 ${d}`):scenes[scene];
     const math=$('.shell-math');
     if(scene===2) {
-      const count=raster.filter(v=>distance(v)===d).length;
+      const count=shellsByDistance[d].length;
       math.textContent=t(`Sites at distance ${d}: ${count}`,`거리 ${d}인 칸: ${count}개`);
-    } else if(scene===4) math.textContent=second.map((v,i)=>i<=frame?fold.rank[v]+1:'·').join(' → ');
+    } else if(scene===4){
+      const turns=shellsByDistance[d].map(v=>fold.rank[v]<=frame?fold.rank[v]+1:'·');
+      math.textContent=turns.join(' → ');
+      $('.labline strong').textContent=t('Turn ','생성 순번 ')+(frame+1)+' / '+folded.length;
+    }
     else math.textContent=t('Highlighted pair: ','표시한 두 이웃: ')+difference(g,pair);
     $('svg').setAttribute('aria-label',`${scenes[scene]}. ${math.textContent}`);
     if(emitted!==scene) {
@@ -87,10 +94,18 @@ export default function mount(root,ko) {
       root.dispatchEvent(new Event('shellchange',{bubbles:true}));
     }
     root.querySelectorAll('.shell-stats div').forEach((b,i)=>{
-      b.classList.toggle('unknown',scene<[0,3,5][i]);
-      b.classList.toggle('active',i===(scene<3?0:scene<5?1:2));
+      b.classList.toggle('unknown',scene<[0,3,4][i]);
+      b.classList.toggle('active',i===(scene<3?0:scene===3?1:2));
+      if(i===2)b.querySelector('b').textContent='R = '+(scene===4 && frame<folded.length-1?'?':fold.R);
     });
-    run.textContent=t('Replay','다시 재생');
+    prev.hidden=next.hidden=lesson!==4;
+    if(lesson===4){
+      prev.textContent=index>folded.length?t('← Compare','← 비교'):t('← Step','← 한 칸');
+      next.textContent=index===folded.length-1?t('Compare →','비교 →'):index>=folded.length?t('Grid →','격자 →'):t('Step →','한 칸 →');
+    }
+    prev.disabled=index===0;
+    next.disabled=lesson===4 && index===segments[3].length-1;
+    run.textContent=lesson!==4||next.disabled?t('Replay','다시 재생'):timer?t('Pause','일시정지'):t('Play','재생');
   }
   // Guided lesson steps. Each entry is [scene, frame, ms to hold before the next entry].
   const frames=(s,ms)=>Array.from({length:lastFrame(s)+1},(_,f)=>[s,f,ms]);
@@ -98,30 +113,36 @@ export default function mount(root,ko) {
     [[0,0,1600],[1,0,0]],
     frames(2,800),
     [[3,0,0]],
-    [...frames(4,800),[5,0,2800],[6,0,0]]
+    [...folded.map((v,i)=>[4,i,i+1<folded.length && distance(v)===distance(folded[i+1])?700:1500]),[5,0,3000],[6,0,0]]
   ];
-  // Plays one segment and stops on its last entry. It never changes the lesson step.
-  function play(list) {
+  let index=0;
+  function show(i,playing){
     stop();
-    if(reduced.matches) list=list.slice(-1);
-    let i=0;
-    const show=()=>{
-      const [s,f,ms]=list[i];
-      const slide=i>0 && s!==scene;
-      scene=s; frame=f;
-      if(++i<list.length) timer=setTimeout(show,ms); else timer=null;
-      draw(slide);
-      if(s===2 && f===2)root.dispatchEvent(new Event('shelloutward',{bubbles:true}));
-    };
-    show();
+    const list=segments[lesson-1];
+    const [s,f,ms]=list[i];
+    const slide=playing && i>0 && s!==scene;
+    index=i;scene=s;frame=f;
+    if(playing && i+1<list.length)timer=setTimeout(()=>show(i+1,true),ms);
+    draw(slide);
+    if(s===2 && f===2)root.dispatchEvent(new Event('shelloutward',{bubbles:true}));
   }
-  run.onclick=()=>play(segments[lesson-1]);
+  function start(){
+    const last=segments[lesson-1].length-1;
+    show(reduced.matches && lesson!==4?last:0,!reduced.matches);
+  }
+  prev.onclick=()=>show(index-1,false);
+  next.onclick=()=>show(index+1,false);
+  run.onclick=()=>{
+    if(lesson!==4)start();
+    else if(timer)pause();
+    else show(next.disabled?0:index,true);
+  };
   root.addEventListener('lessonstep',e=>{
     const n=e.detail?.step;
     if(!(n>=1 && n<=segments.length)) return;
     lesson=n;
     emitted=-1;
-    play(segments[n-1]);
+    start();
   });
   root.addEventListener('lessonleave',()=>{stop(); draw();});
   function pause(){if(timer){stop();draw();}}
